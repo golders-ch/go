@@ -139,6 +139,11 @@ für ein Semesterprojekt überschaubar.
 Dataverse-Anbindung ist durch die Entscheidung für lokale Entwicklung mit H2
 überholt. Die Paketstruktur bleibt davon unberührt.
 
+**Abgleich mit dem Referenzprojekt (2026-11-28):** Das lokale Persistenzziel
+wird an `go-2` ausgerichtet: Spring JDBC mit `JdbcTemplate` und H2 statt
+Dataverse oder Spring Data JPA. Die Repository-Schnittstellen bleiben der
+Vertrag zwischen Anwendung und Infrastruktur.
+
 ## 2026-10-31 – Reservierungsstatus ACTIVE und COMPLETED ergänzen
 
 **Entscheidung:** Die Reservierungsstatus werden um `ACTIVE` und `COMPLETED`

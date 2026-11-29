@@ -1,0 +1,55 @@
+# Anwendungsdokumentation
+
+## Zweck
+
+GO ist ein Lernprojekt für die interne Fahrzeugreservation. Das geplante
+System soll Mitarbeitenden ermöglichen, Firmenfahrzeuge zu finden und zu
+reservieren sowie Übernahme und Rückgabe abzubilden. Der aktuelle Stand ist
+noch ein technisches Grundgerüst und kann diesen Ablauf noch nicht vollständig
+ausführen.
+
+## Heute implementiert
+
+### Backend
+
+- Domänenklassen für `Vehicle`, `Employee` und `Reservation` sowie die
+  zugehörigen Enums sind vorhanden.
+- Repository-Schnittstellen und In-Memory-Implementierungen für Fahrzeuge,
+  Mitarbeitende und Reservierungen sind vorhanden.
+- `Reservation` lehnt einen Startzeitpunkt nach dem Endzeitpunkt ab. Gleiche
+  Start- und Endzeitpunkte werden vom Konstruktor derzeit nicht abgelehnt.
+- `ReservationService.reserve(...)` weist zeitliche Überschneidungen für
+  dasselbe Fahrzeug zurück. Direkt aneinandergrenzende Reservierungen und
+  Reservierungen für verschiedene Fahrzeuge sind erlaubt. Stornierte
+  Reservierungen blockieren einen Zeitraum nicht.
+- Spring-Kontext- und Service-Tests sind vorhanden. Zuletzt wurden 9 Backend-
+  Tests erfolgreich ausgeführt (2026-11-28).
+
+### Frontend
+
+- Die Power-Apps-Code-App-Vorlage startet mit React, Vite und der vorhandenen
+  UI-Bibliothek.
+- Die Startseite zeigt noch die Power-Apps-/React-Demoinhalte und einen
+  Beispielzähler.
+- Es bestehen keine fachlichen Fahrzeug- oder Reservierungsabläufe und keine
+  Verbindung zur Backend-Anwendung.
+
+## Noch nicht implementiert
+
+- Persistente Datenhaltung: H2, SQL-Schema und JDBC-Repositories.
+- REST-Endpunkte und API-Dokumentation mit Swagger/OpenAPI.
+- Demo-Fahrzeugdaten.
+- Bestätigung, Stornierung, Übernahme und Rückgabe mit geprüften
+  Reservierungsstatuswechseln.
+- Aktualisierung und Prüfung des Fahrzeugstatus.
+- Fachliche Frontend-Ansichten und Backend-Anbindung.
+
+## Einschränkungen
+
+- In-Memory-Daten verschwinden beim Beenden der Anwendung.
+- Das Frontend und Backend bilden noch keine zusammenhängende Anwendung.
+- Entra-ID-Anmeldung, Dataverse und Azure sind nicht Bestandteil des aktuellen
+  vereinfachten Umfangs.
+
+Weitere Architekturdetails und die nächsten Entwicklungsschritte stehen in
+[ARCHITECTURE.md](./ARCHITECTURE.md) und [PROJECT_PLAN.md](./PROJECT_PLAN.md).
