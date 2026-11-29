@@ -60,6 +60,7 @@ der Stand im angegebenen Commit bereits vorhanden war.
 | 2026-11-22 | Tests für Reservierungsservice und verschiedene Überschneidungsfälle ergänzt | Commits `9c2947c`, `ac49ae1` und `761b249`; darunter angrenzende Zeiträume und unterschiedliche Fahrzeuge. |
 | 2026-11-23 | Service und In-Memory-Repositories für die Verwendung als Spring-Beans verdrahtet | Commit `14c1db2`; auch ein Spring-Kontexttest wurde ergänzt. |
 | 2026-11-28 | Backend-Teststand überprüft | 9 Tests liefen gemäss dokumentiertem Teststand erfolgreich; dies ist ein Prüfdatum, kein Abschlussdatum der gesamten Geschäftslogik. |
+| 2026-11-29 | Einfache Fahrzeugliste mit lokalen Beispieldaten und `VehicleItem` begonnen | Drei Fahrzeuge werden im Code mit `map` und einem Komponenten-Prop dargestellt; Browser- und Buildprüfung sind noch nicht belegt. |
 
 ### Noch offene Arbeiten
 
@@ -76,15 +77,20 @@ der Stand im angegebenen Commit bereits vorhanden war.
 ## Aktuelle Priorität: Frontend und Prüfungsvorbereitung
 
 Für die bevorstehende React-Prüfung wird die H2-Arbeit vorübergehend
-pausiert. Als nächster Schritt entsteht eine einfache Fahrzeugübersicht mit
-lokalen Beispieldaten. Dabei werden TypeScript-Typen und anschliessend
+pausiert. Eine einfache Fahrzeugübersicht mit drei lokalen Beispieldaten und
+einer `VehicleItem`-Komponente ist begonnen. Dabei werden TypeScript-Typen,
 React-Komponenten, JSX und die Darstellung von Listen geübt.
 
 Die Beispieldaten sind vorläufig: Eine Backend-API existiert noch nicht.
 Persistenz und Geschäftsregeln bleiben Aufgaben des Backends.
 
-**Verifikation:** Die Fahrzeugübersicht im Browser prüfen und das Frontend
-mit den vorhandenen Projektbefehlen auf Typ- und Buildfehler prüfen.
+**Nächster Schritt:** Die Übergabe des Fahrzeug-Props an `VehicleItem` anhand
+des bestehenden Codes weiter verstehen und anschliessend die Darstellung
+überprüfen.
+
+**Verifikation:** Die Fahrzeugübersicht im Browser prüfen und das Frontend mit
+dem vorhandenen Build-Befehl auf Typ- und Buildfehler prüfen; beides ist noch
+nicht belegt.
 
 ## Planungshistorie
 
@@ -170,8 +176,8 @@ Persistenzdaten über H2-Konsole oder Repository-Tests.
 ## Nächste Schritte
 
 1. **Frontend: Fahrzeugübersicht und React-Grundlagen**
-   - Fahrzeugtyp und vorläufige Beispieldaten erstellen
-   - Fahrzeuge schrittweise mit React-Komponenten und Listen darstellen
+   - Fahrzeugtyp, vorläufige Beispieldaten und Listendarstellung sind im Code vorhanden
+   - Props und Komponenten verstehen; Fahrzeugliste im Browser und Build prüfen
    - Interaktion und Formulare passend zu den Prüfungsinhalten ergänzen
 2. **Backend: H2-Datenhaltung (pausiert)**
    - Spring JDBC- und H2-Abhängigkeiten ergänzen

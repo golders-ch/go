@@ -6,6 +6,66 @@ import { Card, CardContent } from "@/components/ui/card"
 import { ModeToggle } from "@/components/mode-toggle"
 import { toast } from "sonner"
 
+interface Vehicle {
+  id: string;
+  make: string;
+  model: string;
+  transmission: string;
+  licensePlate: string;
+  seats: number;
+  doors: number;
+  payloadCapacity: number;
+  cargoVolume: number;
+  fuelType: "PETROL" | "DIESEL" | "ELECTRIC" | "HYBRID";
+  status: "AVAILABLE" | "RENTED" | "MAINTENANCE";
+}
+
+const vehicles: Vehicle[] = [
+  {
+  id: "1",
+  make: "Toyota",
+  model: "Corolla",
+  transmission: "Automatic",
+  licensePlate: "ABC-123",
+  seats: 5,
+  doors: 4,
+  payloadCapacity: 500,
+  cargoVolume: 300,
+  fuelType: "PETROL",
+  status: "AVAILABLE"
+  },
+  {
+    id: "2",
+    make: "Honda",
+    model: "Civic",
+    transmission: "Manual",
+    licensePlate: "XYZ-789",
+    seats: 5,
+    doors: 4,
+    payloadCapacity: 450,
+    cargoVolume: 280,
+    fuelType: "PETROL",
+    status: "AVAILABLE"
+  },
+  {
+    id: "3",
+    make: "Ford",
+    model: "Focus",
+    transmission: "Automatic",
+    licensePlate: "LMN-456",
+    seats: 5,
+    doors: 4,
+    payloadCapacity: 480,
+    cargoVolume: 290,
+    fuelType: "PETROL",
+    status: "AVAILABLE"
+  }
+]
+
+const VehicleItem = ({ v } : { v: Vehicle }) => (
+  <p key={v.id}>Vehicle: {v.id} - {v.make} {v.model} {v.licensePlate}</p>
+)
+
 export default function HomePage() {
   const [count, setCount] = useState(0)
 
@@ -31,6 +91,9 @@ export default function HomePage() {
         </div>
 
         <h1 className="text-5xl leading-tight tracking-tight">Power + Code</h1>
+
+        <h2>All Vehicles:</h2>
+        {vehicles.map((v) => <VehicleItem key={v.id} v={v} />)}
 
         <Card>
           <CardContent className="flex flex-col items-center space-y-4">

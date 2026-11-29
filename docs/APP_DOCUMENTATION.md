@@ -30,7 +30,10 @@ ausführen.
 - Die Power-Apps-Code-App-Vorlage startet mit React, Vite und der vorhandenen
   UI-Bibliothek.
 - Die Startseite zeigt noch die Power-Apps-/React-Demoinhalte und einen
-  Beispielzähler.
+  Beispielzähler. Zusätzlich definiert sie einen TypeScript-Typ `Vehicle` und
+  zeigt drei fest im Frontend eingetragene Beispielsfahrzeuge mit Marke,
+  Modell und Kennzeichen als Textliste an. Fachliche Interaktionen gibt es
+  noch nicht.
 - Es bestehen keine fachlichen Fahrzeug- oder Reservierungsabläufe und keine
   Verbindung zur Backend-Anwendung.
 
@@ -38,11 +41,12 @@ ausführen.
 
 - Persistente Datenhaltung: H2, SQL-Schema und JDBC-Repositories.
 - REST-Endpunkte und API-Dokumentation mit Swagger/OpenAPI.
-- Demo-Fahrzeugdaten.
+- Demo-Fahrzeugdaten für die gesamte lokale Anwendung; bisher existieren nur
+  fest im Frontend eingetragene Beispiele.
 - Bestätigung, Stornierung, Übernahme und Rückgabe mit geprüften
   Reservierungsstatuswechseln.
 - Aktualisierung und Prüfung des Fahrzeugstatus.
-- Fachliche Frontend-Ansichten und Backend-Anbindung.
+- Weitere fachliche Frontend-Ansichten und Backend-Anbindung.
 
 ## Einschränkungen
 

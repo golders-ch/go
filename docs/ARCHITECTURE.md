@@ -14,8 +14,11 @@ noch ohne API-Aufrufe          Domänenmodell → Service → In-Memory-Reposito
 - React 19 und TypeScript mit Vite.
 - Tailwind CSS und shadcn/ui-Komponenten.
 - React Router und React Query sind in der Vorlage eingerichtet.
-- Die aktuelle Startseite ist noch die Power-Apps-Code-App-Demoseite. Es gibt
-  noch keine Fahrzeug- oder Reservierungsansicht und keine Backend-Anbindung.
+- Die Startseite kombiniert die Power-Apps-Code-App-Demoseite mit einer
+  einfachen Textliste aus drei lokalen Beispielsfahrzeugen. `HomePage` bildet
+  die Liste mit `map` auf `VehicleItem`-Komponenten ab; jede Komponente erhält
+  ein Fahrzeug als Prop.
+- Eine Reservierungsansicht und eine Backend-Anbindung fehlen noch.
 
 ### Backend
 
@@ -78,4 +81,3 @@ React-/TypeScript-Oberfläche
 - API, Swagger, Datenbankschema, JDBC-Repositories und H2 fehlen.
 - Das Frontend verwendet die Demo-Vorlage und kommuniziert nicht mit dem
   Backend.
-

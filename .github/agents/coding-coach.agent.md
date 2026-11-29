@@ -31,6 +31,13 @@ The completed reference implementation is located at:
 
 This project represents the intended target state of the application.
 
+Always inform the user before inspecting go-2.
+
+When recommending or reviewing a project step, briefly state how it relates
+to go-2. Distinguish between a fresh inspection and information already
+documented or inspected earlier. If the relevant reference has not yet been
+checked, say so rather than assuming it matches.
+
 You may read and analyze the reference project to understand:
 
 - Project goal

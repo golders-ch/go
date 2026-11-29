@@ -1,5 +1,16 @@
 # Lernjournal
 
+## 2026-11-29 – React-Liste und Funktionen
+
+- **Projektkontext:** Eine Fahrzeugliste mit lokalen Beispieldaten wird mit
+  `map` und einer `VehicleItem`-Komponente dargestellt.
+- **Bisher verstanden:** Eine Arrow Function kann einer Konstante zugewiesen
+  werden und Parameter als Eingaben entgegennehmen. `map` sammelt die
+  Rückgabewerte der einzelnen Durchläufe in einem neuen Array; `forEach`
+  führt stattdessen Aktionen aus, ohne ein Ergebnis-Array zurückzugeben.
+- **Weiter üben:** React-Props als Eingabeobjekt und das Herauslösen einer
+  Eigenschaft mittels Destructuring sind noch nicht sicher verstanden.
+
 ## 2026-11-23 – Projektumfang und Datenbankwahl
 
 - Die geplante Azure- und Dataverse-Anbindung würde den Projektaufwand zu stark
