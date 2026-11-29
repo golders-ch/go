@@ -42,37 +42,27 @@ Bislang fehlen im aktuellen Projekt insbesondere H2, SQL-Schema und JDBC-
 Repositories, REST-Controller, Swagger, Demo-Daten, Statuswechsel sowie die
 fachlichen Frontend-Ansichten.
 
-## Aktueller Stand (2026-11-28)
+## Aktueller Stand (2026-11-29)
 
-- ✅ Projektstruktur initialisiert (Frontend, Backend, Dokumentation)
-- ✅ Fachmodell definiert: `Vehicle`, `Employee`, `Reservation`
-  (siehe `architecture.puml`)
-- ✅ Power-Apps-Code-App-Vorlage eingerichtet (React 19, Vite, Tailwind,
-  shadcn/ui, Router, React Query); die Startseite zeigt weiterhin die Vorlage
-- ✅ Backend-Grundgerüst eingerichtet (Spring Boot 4.1.2, Java 21, Maven)
-- ✅ **Domänenmodell implementiert**:
-  - Klassen: `Vehicle`, `Employee`, `Reservation`
-  - Aufzählungstypen: `VehicleStatus`, `FuelType`, `Role`, `ReservationStatus`
-  - Paketstruktur: `ch.golders.backend.domain`
-  - Unveränderliche Felder mit `final` (ausser Status)
-- ✅ **Mitarbeiterklasse auf `entraId` und `role` beschränkt**;
-  eine Entra-ID-Anbindung oder Authentifizierung existiert noch nicht
-- ✅ Repository-Schnittstellen in `domain` umgesetzt
-- ✅ In-Memory-Implementierungen für Fahrzeuge, Mitarbeiter und Reservierungen
-  in `infrastructure` vorhanden
-- ✅ Reservierungszeiträume werden beim Erstellen validiert: Der Startzeitpunkt
-  darf nicht nach dem Endzeitpunkt liegen
-- ✅ `ReservationService.reserve(...)` prüft auf zeitliche Überschneidungen und
-  speichert eine Reservierung über das Repository
-- ✅ Die Überschneidungsprüfung berücksichtigt:
-  vollständige und teilweise Überlappungen, direkt anschliessende Reservierungen,
-  Reservierungen für verschiedene Fahrzeuge und stornierte Reservierungen
-- ✅ Die Reservierungsservice-Logik und der Spring-Kontext sind testabgedeckt;
-  am 2026-11-28 laufen 9 Backend-Tests erfolgreich
-- ✅ Reservierungsservice und In-Memory-Reservierungsrepository sind als
-  Spring-Beans verdrahtet
-- ✅ In-Memory-Mitarbeiter- und Fahrzeugrepository sind als Spring-Beans
-  registriert
+### Erledigte Arbeitsschritte
+
+Die Daten bezeichnen den belegten Commit- oder Prüfungsstand; sie müssen nicht
+dem genauen Abschlussdatum der Arbeit entsprechen. „Spätestens“ bedeutet, dass
+der Stand im angegebenen Commit bereits vorhanden war.
+
+| Datum | Erledigter Arbeitsschritt | Beleg / Einschränkung |
+| --- | --- | --- |
+| 2026-10-25 | Projektstruktur mit Backend-Grundgerüst und Power-Apps-Code-App-Vorlage eingerichtet | Commit `1e7614f`; die Startseite zeigt weiterhin Demo-Inhalte. |
+| 2026-10-31 | Fachmodell und Java-Domänenklassen für Fahrzeuge, Mitarbeitende und Reservierungen mit Enums erstellt | Commit `7a30e88`; die heutigen Namen sind `Vehicle`, `Employee` und `Reservation`. Die meisten Felder sind `final`, Statusfelder ausgenommen. |
+| 2026-11-01 | Reservierungszeiträume auf Datum und Uhrzeit umgestellt | Commit `817c691`; verwendet wird `LocalDateTime`. |
+| 2026-11-09 | Repository-Schnittstellen und In-Memory-Implementierungen erstellt; Mitarbeiterklasse auf Identifikator und Rolle beschränkt | Commit `ee8aee9`; heute `entraId` und `role`, ohne aktive Entra-ID-Anbindung. |
+| Spätestens 2026-11-21 | Zeitraumsvalidierung und Erstellen von Reservierungen mit Überschneidungsprüfung vorhanden | Stand in Commit `fae01f1`: Start nach Ende wird abgelehnt; gleiche Zeitpunkte werden derzeit zugelassen. Stornierte Reservierungen blockieren nicht. |
+| 2026-11-22 | Tests für Reservierungsservice und verschiedene Überschneidungsfälle ergänzt | Commits `9c2947c`, `ac49ae1` und `761b249`; darunter angrenzende Zeiträume und unterschiedliche Fahrzeuge. |
+| 2026-11-23 | Service und In-Memory-Repositories für die Verwendung als Spring-Beans verdrahtet | Commit `14c1db2`; auch ein Spring-Kontexttest wurde ergänzt. |
+| 2026-11-28 | Backend-Teststand überprüft | 9 Tests liefen gemäss dokumentiertem Teststand erfolgreich; dies ist ein Prüfdatum, kein Abschlussdatum der gesamten Geschäftslogik. |
+
+### Noch offene Arbeiten
+
 - ⬜ Abgeschlossene Reservierungen fachlich klassifizieren und bei Überschneidungen
   eindeutig berücksichtigen
 - ⬜ Fahrzeugstatus bei Reservierungen prüfen und aktualisieren
@@ -95,6 +85,59 @@ Persistenz und Geschäftsregeln bleiben Aufgaben des Backends.
 
 **Verifikation:** Die Fahrzeugübersicht im Browser prüfen und das Frontend
 mit den vorhandenen Projektbefehlen auf Typ- und Buildfehler prüfen.
+
+## Planungshistorie
+
+Wichtige Änderungen der Prioritäten und ihres Grundes werden hier datiert
+festgehalten. Der aktuelle Plan darüber bleibt auf dem neuesten Stand; die
+Historie dokumentiert frühere Entscheidungen knapp und wird nicht bei jeder
+Planänderung überschrieben. Die Einträge bis und mit 28. November wurden
+nachträglich aus Git-Commits, früheren Planständen und dem
+[Entscheidungslog](./DECISIONS.md) rekonstruiert. Daten bezeichnen bei
+Commit-Belegen den dokumentierten Stand, nicht zwingend den Tag der
+ursprünglichen Entscheidung.
+
+- **2026-10-31 – Ausgangsplan und Backend zuerst:** Vorgesehen waren eine
+  Power Apps Code App, eine Spring-Boot-API und Dataverse, ergänzt um Entra ID
+  und Azure Container Apps. Der Plan ordnete Domänenmodell, Geschäftslogik und
+  Tests vor API, Datenanbindung, fachlichem Frontend und Deployment ein.
+  Beleg: Planstand im Commit `7a30e88`.
+- **2026-10-31 bis 2026-11-01 – Fundament vor Datenanbindung:** Das
+  Domänenmodell wurde umgesetzt; als nächster Schritt wurden Repository-
+  Schnittstellen und zunächst eine In-Memory-Implementierung eingeplant. So
+  konnte die Geschäftslogik vor der damals vorgesehenen Dataverse-Anbindung
+  entwickelt und getestet werden. Belege: Commits `7a30e88`, `817c691` und
+  [Entscheidungslog](./DECISIONS.md).
+- **2026-11-01 – Stundenweise Reservierungen berücksichtigen:** Der
+  Reservierungszeitraum wurde auf Datum und Uhrzeit umgestellt, weil Fahrzeuge
+  auch für wenige Stunden benötigt werden. Die Änderung erfolgte vor
+  Datenhaltung, API und Frontend und sollte spätere Anpassungen vermeiden.
+  Beleg: Commit `817c691` und Entscheidungslog.
+- **2026-11-09 bis 2026-11-12 – Datenhaltung und Fachregeln trennen:**
+  Repository-Schnittstellen und In-Memory-Implementierungen wurden umgesetzt;
+  anschliessend begann die Arbeit am Reservierungsservice. Die
+  Verfügbarkeitsprüfung wurde als Geschäftslogik im Service statt im Repository
+  vorgesehen, damit sie unabhängig von der Datenhaltung testbar bleibt.
+  Belege: Commits `ee8aee9`, `d4b2dff` und Entscheidungslog.
+- **2026-11-22 bis 2026-11-23 – Reservierungslogik absichern:** Der
+  Reservierungsservice wurde durch Tests zu Überschneidungen und anschliessend
+  durch Spring-Verdrahtung ergänzt. Weitere Statuswechsel und die API blieben
+  offen. Belege: Commits `9c2947c`, `ac49ae1`, `761b249` und `14c1db2`.
+- **2026-11-23 – Projektumfang reduzieren:** Azure, Dataverse und Entra ID
+  wurden vorerst aus dem Umfang genommen; stattdessen wurde lokale Ausführung
+  mit H2 geplant. Grund war der zu grosse Integrations- und
+  Bereitstellungsaufwand für das Projekt. Beleg: Commit `6c26a86` und
+  Entscheidungslog.
+- **2026-11-28 – Zielbild mit `go-2` abgleichen:** Das Referenzprojekt wurde
+  als Orientierung für den vereinfachten Abgabestand berücksichtigt. Für die
+  lokale Persistenz wurde Spring JDBC mit `JdbcTemplate` statt Spring Data JPA
+  vorgesehen; anschliessend sollte die H2-Datenhaltung vorbereitet werden.
+  Beleg: datierter Abgleich im Entscheidungslog und Planstand in Commit
+  `6a06ad6` vom 29. November.
+- **2026-11-29 – Frontend vorübergehend priorisieren:** Die H2-Arbeit wurde
+  pausiert, um die Vorbereitung auf die bevorstehende React-Prüfung mit der
+  Projektarbeit zu verbinden. Die Fahrzeugübersicht beginnt mit Beispieldaten;
+  API und persistente Datenhaltung bleiben Teil des Projektziels.
 
 ## Pausierte Aufgabe: H2-Datenhaltung vorbereiten
 
@@ -157,13 +200,76 @@ Persistenzdaten über H2-Konsole oder Repository-Tests.
 
 ## Meilensteine
 
-| Meilenstein                              | Status                    |
-| ---------------------------------------- | ------------------------- |
-| Projektstruktur und Fachmodell           | ✅ abgeschlossen           |
-| Backend: Domänenmodell                   | ✅ abgeschlossen           |
-| Backend: In-Memory-Repositories          | ✅ abgeschlossen           |
-| Backend: Reservierungsservice            | 🔄 teilweise umgesetzt     |
-| Backend: Geschäftslogik mit Tests        | 🔄 teilweise umgesetzt     |
-| Backend: lokale Datenhaltung mit H2      | ⬜ offen                   |
-| Backend: REST-API                        | ⬜ offen                   |
-| Frontend: Kernfunktionen                 | ⬜ offen                   |
+### Geschätzter Gesamtfortschritt: 29 % (Stand 2026-11-29)
+
+Die Prozentzahl ist eine **Planungsschätzung**, keine Messung der tatsächlich
+aufgewendeten oder noch benötigten Zeit. Die Gewichte verteilen 100 % auf die
+Meilensteine anhand ihres grob erwarteten Aufwands für den aktuellen
+Projektumfang. Optionale Erweiterungen zählen nicht mit.
+
+Innerhalb eines Meilensteins zählen seine Teilziele gleich viel. Ein Teilziel
+zählt erst, wenn es umgesetzt und angemessen überprüft ist; begonnenes, aber
+nicht abgeschlossenes zählt noch nicht. Berechnung:
+
+`Gesamtfortschritt = Summe aus Gewicht × (erledigte Teilziele / alle Teilziele)`
+
+| Meilenstein | Gewicht | Erledigte Teilziele | Beitrag | Status |
+| --- | ---: | ---: | ---: | --- |
+| Projektgrundlagen | 10 % | 1 / 1 | 10 % | ✅ abgeschlossen |
+| Backend: Modell und Repository-Grundlagen | 15 % | 2 / 2 | 15 % | ✅ abgeschlossen |
+| Backend: Geschäftslogik | 20 % | 1 / 5 | 4 % | 🔄 teilweise umgesetzt |
+| Backend: H2-Datenhaltung | 15 % | 0 / 4 | 0 % | ⏸️ pausiert |
+| Backend: REST-API | 15 % | 0 / 3 | 0 % | ⬜ offen |
+| Frontend: Kernfunktionen | 20 % | 0 / 4 | 0 % | ⬜ offen |
+| Gesamtprüfung und Abgabe | 5 % | 0 / 3 | 0 % | ⬜ offen |
+| **Gesamt** | **100 %** | | **29 %** | |
+
+### Teilziele und Abschlusskriterien
+
+**Projektgrundlagen (1/1):**
+- ✅ Frontend- und Backend-Grundgerüst sowie grundlegendes Fachmodell vorhanden.
+
+**Backend: Modell und Repository-Grundlagen (2/2):**
+- ✅ Domänenklassen und Enums für Fahrzeuge, Mitarbeitende und Reservierungen
+  vorhanden.
+- ✅ Repository-Schnittstellen und In-Memory-Implementierungen vorhanden und
+  für die Anwendung mit Spring verdrahtet.
+
+**Backend: Geschäftslogik (1/5):**
+- ✅ Reservierung speichern und bestehende Überschneidungsregeln durch Service-
+  und Spring-Kontexttests absichern. Gleichzeitige Buchungen sind damit noch
+  nicht abgesichert.
+- ⬜ Behandlung abgeschlossener Reservierungen festlegen und testen.
+- ⬜ Stornierung und zulässige Statuswechsel implementieren und testen.
+- ⬜ Übernahme, Rückgabe und dazugehörige Fahrzeugstatusregeln implementieren
+  und testen.
+- ⬜ Gleichzeitige Reservierungen für dasselbe Fahrzeug gegen
+  Doppelbuchungen absichern und überprüfen.
+
+**Backend: H2-Datenhaltung (0/4):**
+- ⬜ Spring JDBC und H2 konfigurieren und die Anwendung mit H2 starten.
+- ⬜ SQL-Schema für Fahrzeuge, Mitarbeitende und Reservierungen erstellen.
+- ⬜ JDBC-Repositories anstelle der In-Memory-Repositories für die Anwendung
+  verdrahten.
+- ⬜ Persistenz über einen Neustart und bestehende Service-Tests überprüfen.
+
+**Backend: REST-API (0/3):**
+- ⬜ Fahrzeugoperationen über REST bereitstellen und testen.
+- ⬜ Reservierungsoperationen einschliesslich Statusaktionen über REST
+  bereitstellen und testen.
+- ⬜ Swagger/OpenAPI für die bereitgestellte API ergänzen und prüfen.
+
+**Frontend: Kernfunktionen (0/4):**
+- ⬜ Fahrzeugübersicht darstellen.
+- ⬜ Reservierungsformular bereitstellen.
+- ⬜ Stornierung, Übernahme und Rückgabe in der Oberfläche ermöglichen.
+- ⬜ Fachansichten mit der Backend-API verbinden und die Abläufe überprüfen.
+
+**Gesamtprüfung und Abgabe (0/3):**
+- ⬜ Demo-Fahrzeugdaten für die lokale Anwendung bereitstellen und prüfen.
+- ⬜ Anwendung als Ganzes mit den wesentlichen Benutzerabläufen überprüfen.
+- ⬜ Lokale Startanleitung und Abgabedokumentation fertigstellen und prüfen.
+
+Gewichte und Teilziele werden bei Änderungen des Projektumfangs überprüft; die
+Prozentzahl kann dadurch auch rückwirkend sinken oder steigen. Die
+Planungshistorie hält wesentliche solche Änderungen fest.
