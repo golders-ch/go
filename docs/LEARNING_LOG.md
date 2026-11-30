@@ -1,5 +1,20 @@
 # Lernjournal
 
+## 2026-11-30 – React-Props praktisch angewendet
+
+- **Projektkontext:** Die Fahrzeugliste übergibt jedes Fahrzeug an
+  `VehicleItem`; die Komponente zeigt unter anderem dessen Status an.
+- **Bisher verstanden:** Das Fahrzeugobjekt kann als Prop übergeben und in der
+  Komponente über seine Eigenschaften verwendet werden. Die Umbenennung von
+  Schleifenvariable und Prop wurde selbst vorgenommen und laut Rückmeldung
+  mit Build und Browser überprüft.
+- **Weiter üben:** Props als Eingabeobjekt und Destructuring erklären; React-State
+  für Interaktionen einsetzen.
+- **Aktueller Lernschritt:** `useState`, ein Prop für eine Funktion und
+  `onClick` wurden anhand der Fahrzeugauswahl eingeführt. Den Datenfluss und
+  die Unterscheidung zwischen Typbeschreibung und Funktion weiter üben; die
+  Auswahl ist noch nicht im Browser und Build verifiziert.
+
 ## 2026-11-29 – React-Liste und Funktionen
 
 - **Projektkontext:** Eine Fahrzeugliste mit lokalen Beispieldaten wird mit

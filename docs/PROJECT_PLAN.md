@@ -42,7 +42,7 @@ Bislang fehlen im aktuellen Projekt insbesondere H2, SQL-Schema und JDBC-
 Repositories, REST-Controller, Swagger, Demo-Daten, Statuswechsel sowie die
 fachlichen Frontend-Ansichten.
 
-## Aktueller Stand (2026-11-29)
+## Aktueller Stand (2026-11-30)
 
 ### Erledigte Arbeitsschritte
 
@@ -60,7 +60,9 @@ der Stand im angegebenen Commit bereits vorhanden war.
 | 2026-11-22 | Tests für Reservierungsservice und verschiedene Überschneidungsfälle ergänzt | Commits `9c2947c`, `ac49ae1` und `761b249`; darunter angrenzende Zeiträume und unterschiedliche Fahrzeuge. |
 | 2026-11-23 | Service und In-Memory-Repositories für die Verwendung als Spring-Beans verdrahtet | Commit `14c1db2`; auch ein Spring-Kontexttest wurde ergänzt. |
 | 2026-11-28 | Backend-Teststand überprüft | 9 Tests liefen gemäss dokumentiertem Teststand erfolgreich; dies ist ein Prüfdatum, kein Abschlussdatum der gesamten Geschäftslogik. |
-| 2026-11-29 | Einfache Fahrzeugliste mit lokalen Beispieldaten und `VehicleItem` begonnen | Drei Fahrzeuge werden im Code mit `map` und einem Komponenten-Prop dargestellt; Browser- und Buildprüfung sind noch nicht belegt. |
+| 2026-11-29 | Einfache Fahrzeugliste mit lokalen Beispieldaten und `VehicleItem` begonnen | Drei Fahrzeuge werden im Code mit `map` und einem Komponenten-Prop dargestellt. |
+| 2026-11-30 | Fahrzeugstatus in der Liste ergänzt und Frontend überprüft | Laut Rückmeldung laufen der Frontend-Build und die Darstellung im Browser. Die Daten bleiben lokale Beispiele. |
+| 2026-11-30 | Lokale Fahrzeugauswahl begonnen | State und Auswahl-Button sind im Code verbunden; Browserprüfung und Build dieses späteren Stands sind noch nicht belegt. |
 
 ### Noch offene Arbeiten
 
@@ -84,13 +86,14 @@ React-Komponenten, JSX und die Darstellung von Listen geübt.
 Die Beispieldaten sind vorläufig: Eine Backend-API existiert noch nicht.
 Persistenz und Geschäftsregeln bleiben Aufgaben des Backends.
 
-**Nächster Schritt:** Die Übergabe des Fahrzeug-Props an `VehicleItem` anhand
-des bestehenden Codes weiter verstehen und anschliessend die Darstellung
-überprüfen.
+**Nächster Schritt:** Die Fahrzeugauswahl im Browser mit mehreren Fahrzeugen
+prüfen und den aktuellen Frontend-Build ausführen. Anschliessend die Auswahl
+als Grundlage für das Reservierungsformular weiterentwickeln.
 
-**Verifikation:** Die Fahrzeugübersicht im Browser prüfen und das Frontend mit
-dem vorhandenen Build-Befehl auf Typ- und Buildfehler prüfen; beides ist noch
-nicht belegt.
+**Verifikation:** Der Frontend-Build und die Darstellung der Beispiel-
+Fahrzeugliste vor Einführung der Auswahl wurden laut Rückmeldung am
+30. November überprüft. Die spätere Auswahl ist noch zu prüfen. Eine Anbindung
+an das Backend wird dadurch nicht geprüft.
 
 ## Planungshistorie
 
@@ -177,7 +180,7 @@ Persistenzdaten über H2-Konsole oder Repository-Tests.
 
 1. **Frontend: Fahrzeugübersicht und React-Grundlagen**
    - Fahrzeugtyp, vorläufige Beispieldaten und Listendarstellung sind im Code vorhanden
-   - Props und Komponenten verstehen; Fahrzeugliste im Browser und Build prüfen
+   - Lokale Fahrzeugauswahl im Browser und mit dem Build prüfen
    - Interaktion und Formulare passend zu den Prüfungsinhalten ergänzen
 2. **Backend: H2-Datenhaltung (pausiert)**
    - Spring JDBC- und H2-Abhängigkeiten ergänzen

@@ -32,10 +32,15 @@ ausführen.
 - Die Startseite zeigt noch die Power-Apps-/React-Demoinhalte und einen
   Beispielzähler. Zusätzlich definiert sie einen TypeScript-Typ `Vehicle` und
   zeigt drei fest im Frontend eingetragene Beispielsfahrzeuge mit Marke,
-  Modell und Kennzeichen als Textliste an. Fachliche Interaktionen gibt es
-  noch nicht.
-- Es bestehen keine fachlichen Fahrzeug- oder Reservierungsabläufe und keine
-  Verbindung zur Backend-Anwendung.
+  Modell, Kennzeichen und Status als Textliste an. Der Frontend-Build und die
+  Darstellung vor Einführung der Auswahl wurden am 2026-11-30 laut Rückmeldung
+  überprüft.
+- Ein Auswahl-Button je Fahrzeug setzt laut Code die ausgewählte ID im lokalen
+  React-State; diese wird unter der Liste angezeigt. Browserprüfung und Build
+  dieses späteren Stands sind noch nicht belegt. Die Auswahl erstellt keine
+  Reservierung und wird nicht dauerhaft gespeichert.
+- Es bestehen keine vollständigen Reservierungsabläufe und keine Verbindung zur
+  Backend-Anwendung.
 
 ## Noch nicht implementiert
 

@@ -17,7 +17,10 @@ noch ohne API-Aufrufe          Domänenmodell → Service → In-Memory-Reposito
 - Die Startseite kombiniert die Power-Apps-Code-App-Demoseite mit einer
   einfachen Textliste aus drei lokalen Beispielsfahrzeugen. `HomePage` bildet
   die Liste mit `map` auf `VehicleItem`-Komponenten ab; jede Komponente erhält
-  ein Fahrzeug als Prop.
+  ein Fahrzeug und eine Auswahlfunktion als Props. Die Auswahlfunktion setzt
+  die Fahrzeug-ID im lokalen State von `HomePage`, wo die ID angezeigt wird.
+  Die Auswahl ist noch nicht mit dem Backend verbunden und noch nicht
+  verifiziert.
 - Eine Reservierungsansicht und eine Backend-Anbindung fehlen noch.
 
 ### Backend

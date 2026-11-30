@@ -62,12 +62,17 @@ const vehicles: Vehicle[] = [
   }
 ]
 
-const VehicleItem = ({ v } : { v: Vehicle }) => (
-  <p key={v.id}>Vehicle: {v.id} - {v.make} {v.model} {v.licensePlate}</p>
+const VehicleItem = ({ vehicle, onSelect } : { vehicle: Vehicle; onSelect: () => void }) => (
+  <p key={vehicle.id}>
+    Vehicle: {vehicle.id} - {vehicle.make} {vehicle.model} {vehicle.licensePlate} {vehicle.status}
+    <button onClick={onSelect}>Auswählen</button>
+  </p>
 )
+
 
 export default function HomePage() {
   const [count, setCount] = useState(0)
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string>("")
 
   return (
     <div className="h-full grid place-items-center">
@@ -93,7 +98,9 @@ export default function HomePage() {
         <h1 className="text-5xl leading-tight tracking-tight">Power + Code</h1>
 
         <h2>All Vehicles:</h2>
-        {vehicles.map((v) => <VehicleItem key={v.id} v={v} />)}
+        {vehicles.map((vehicle) => <VehicleItem key={vehicle.id} vehicle={vehicle} onSelect={() => setSelectedVehicleId(vehicle.id)} />)}
+
+        <p>Selected Vehicle ID: {selectedVehicleId || "Noch kein Fahrzeug ausgewählt"}</p>
 
         <Card>
           <CardContent className="flex flex-col items-center space-y-4">
