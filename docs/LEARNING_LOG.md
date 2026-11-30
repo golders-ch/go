@@ -12,8 +12,9 @@
   für Interaktionen einsetzen.
 - **Aktueller Lernschritt:** `useState`, ein Prop für eine Funktion und
   `onClick` wurden anhand der Fahrzeugauswahl eingeführt. Den Datenfluss und
-  die Unterscheidung zwischen Typbeschreibung und Funktion weiter üben; die
-  Auswahl ist noch nicht im Browser und Build verifiziert.
+  die Unterscheidung zwischen Typbeschreibung und Funktion weiter üben. Laut
+  Rückmeldung funktioniert die Auswahl aller drei Fahrzeuge im Browser; der
+  Frontend-Build war erfolgreich.
 
 ## 2026-11-29 – React-Liste und Funktionen
 

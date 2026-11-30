@@ -19,8 +19,8 @@ noch ohne API-Aufrufe          Domänenmodell → Service → In-Memory-Reposito
   die Liste mit `map` auf `VehicleItem`-Komponenten ab; jede Komponente erhält
   ein Fahrzeug und eine Auswahlfunktion als Props. Die Auswahlfunktion setzt
   die Fahrzeug-ID im lokalen State von `HomePage`, wo die ID angezeigt wird.
-  Die Auswahl ist noch nicht mit dem Backend verbunden und noch nicht
-  verifiziert.
+  Die lokale Auswahl wurde für alle drei Beispiele im Browser überprüft; sie
+  ist noch nicht mit dem Backend verbunden.
 - Eine Reservierungsansicht und eine Backend-Anbindung fehlen noch.
 
 ### Backend

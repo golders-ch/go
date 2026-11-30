@@ -35,10 +35,11 @@ ausführen.
   Modell, Kennzeichen und Status als Textliste an. Der Frontend-Build und die
   Darstellung vor Einführung der Auswahl wurden am 2026-11-30 laut Rückmeldung
   überprüft.
-- Ein Auswahl-Button je Fahrzeug setzt laut Code die ausgewählte ID im lokalen
-  React-State; diese wird unter der Liste angezeigt. Browserprüfung und Build
-  dieses späteren Stands sind noch nicht belegt. Die Auswahl erstellt keine
-  Reservierung und wird nicht dauerhaft gespeichert.
+- Ein Auswahl-Button je Fahrzeug setzt die ausgewählte ID im lokalen
+  React-State; diese wird unter der Liste angezeigt. Laut Rückmeldung wurde die
+  Auswahl aller drei Fahrzeuge im Browser geprüft; der aktuelle Frontend-Build
+  war am 2026-11-30 erfolgreich. Die Auswahl erstellt keine Reservierung und
+  wird nicht dauerhaft gespeichert.
 - Es bestehen keine vollständigen Reservierungsabläufe und keine Verbindung zur
   Backend-Anwendung.
 

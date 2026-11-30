@@ -62,7 +62,7 @@ der Stand im angegebenen Commit bereits vorhanden war.
 | 2026-11-28 | Backend-Teststand überprüft | 9 Tests liefen gemäss dokumentiertem Teststand erfolgreich; dies ist ein Prüfdatum, kein Abschlussdatum der gesamten Geschäftslogik. |
 | 2026-11-29 | Einfache Fahrzeugliste mit lokalen Beispieldaten und `VehicleItem` begonnen | Drei Fahrzeuge werden im Code mit `map` und einem Komponenten-Prop dargestellt. |
 | 2026-11-30 | Fahrzeugstatus in der Liste ergänzt und Frontend überprüft | Laut Rückmeldung laufen der Frontend-Build und die Darstellung im Browser. Die Daten bleiben lokale Beispiele. |
-| 2026-11-30 | Lokale Fahrzeugauswahl begonnen | State und Auswahl-Button sind im Code verbunden; Browserprüfung und Build dieses späteren Stands sind noch nicht belegt. |
+| 2026-11-30 | Lokale Fahrzeugübersicht und Auswahl überprüft | Laut Rückmeldung zeigen alle drei Auswahl-Buttons die richtige ID; der Frontend-Build läuft erfolgreich. Die Daten bleiben lokale Beispiele. |
 
 ### Noch offene Arbeiten
 
@@ -86,14 +86,12 @@ React-Komponenten, JSX und die Darstellung von Listen geübt.
 Die Beispieldaten sind vorläufig: Eine Backend-API existiert noch nicht.
 Persistenz und Geschäftsregeln bleiben Aufgaben des Backends.
 
-**Nächster Schritt:** Die Fahrzeugauswahl im Browser mit mehreren Fahrzeugen
-prüfen und den aktuellen Frontend-Build ausführen. Anschliessend die Auswahl
-als Grundlage für das Reservierungsformular weiterentwickeln.
+**Nächster Schritt:** Die Fahrzeugauswahl als Grundlage für das
+Reservierungsformular weiterentwickeln.
 
-**Verifikation:** Der Frontend-Build und die Darstellung der Beispiel-
-Fahrzeugliste vor Einführung der Auswahl wurden laut Rückmeldung am
-30. November überprüft. Die spätere Auswahl ist noch zu prüfen. Eine Anbindung
-an das Backend wird dadurch nicht geprüft.
+**Verifikation:** Die Auswahl aller drei Beispielsfahrzeuge wurde laut
+Rückmeldung am 30. November im Browser geprüft; der aktuelle Frontend-Build
+war erfolgreich. Eine Anbindung an das Backend wird dadurch nicht geprüft.
 
 ## Planungshistorie
 
@@ -180,7 +178,7 @@ Persistenzdaten über H2-Konsole oder Repository-Tests.
 
 1. **Frontend: Fahrzeugübersicht und React-Grundlagen**
    - Fahrzeugtyp, vorläufige Beispieldaten und Listendarstellung sind im Code vorhanden
-   - Lokale Fahrzeugauswahl im Browser und mit dem Build prüfen
+   - Überprüfte lokale Fahrzeugauswahl für das Reservierungsformular nutzen
    - Interaktion und Formulare passend zu den Prüfungsinhalten ergänzen
 2. **Backend: H2-Datenhaltung (pausiert)**
    - Spring JDBC- und H2-Abhängigkeiten ergänzen
@@ -209,7 +207,7 @@ Persistenzdaten über H2-Konsole oder Repository-Tests.
 
 ## Meilensteine
 
-### Geschätzter Gesamtfortschritt: 29 % (Stand 2026-11-29)
+### Geschätzter Gesamtfortschritt: 34 % (Stand 2026-11-30)
 
 Die Prozentzahl ist eine **Planungsschätzung**, keine Messung der tatsächlich
 aufgewendeten oder noch benötigten Zeit. Die Gewichte verteilen 100 % auf die
@@ -229,9 +227,9 @@ nicht abgeschlossenes zählt noch nicht. Berechnung:
 | Backend: Geschäftslogik | 20 % | 1 / 5 | 4 % | 🔄 teilweise umgesetzt |
 | Backend: H2-Datenhaltung | 15 % | 0 / 4 | 0 % | ⏸️ pausiert |
 | Backend: REST-API | 15 % | 0 / 3 | 0 % | ⬜ offen |
-| Frontend: Kernfunktionen | 20 % | 0 / 4 | 0 % | ⬜ offen |
+| Frontend: Kernfunktionen | 20 % | 1 / 4 | 5 % | 🔄 teilweise umgesetzt |
 | Gesamtprüfung und Abgabe | 5 % | 0 / 3 | 0 % | ⬜ offen |
-| **Gesamt** | **100 %** | | **29 %** | |
+| **Gesamt** | **100 %** | | **34 %** | |
 
 ### Teilziele und Abschlusskriterien
 
@@ -268,8 +266,8 @@ nicht abgeschlossenes zählt noch nicht. Berechnung:
   bereitstellen und testen.
 - ⬜ Swagger/OpenAPI für die bereitgestellte API ergänzen und prüfen.
 
-**Frontend: Kernfunktionen (0/4):**
-- ⬜ Fahrzeugübersicht darstellen.
+**Frontend: Kernfunktionen (1/4):**
+- ✅ Fahrzeugübersicht mit lokalen Beispieldaten darstellen und auswählen.
 - ⬜ Reservierungsformular bereitstellen.
 - ⬜ Stornierung, Übernahme und Rückgabe in der Oberfläche ermöglichen.
 - ⬜ Fachansichten mit der Backend-API verbinden und die Abläufe überprüfen.
