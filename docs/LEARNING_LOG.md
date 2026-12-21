@@ -1,5 +1,12 @@
 # Lernjournal
 
+## 2026-12-21 – Bedingte Darstellung in React
+
+- vehicles.find sucht anhand der ausgewählten ID das erste passende Fahrzeug und liefert sonst undefined.
+- selectedVehicle && (...) zeigt die Details nur an, wenn ein Fahrzeugobjekt vorhanden ist.
+- Die bedingte Anzeige wurde im Code geprüft. Weiteres Lernziel ist, das Verhalten von && und den Datenfluss im Browser zu erklären.
+
+
 ## 2026-11-30 – React-Props praktisch angewendet
 
 - **Projektkontext:** Die Fahrzeugliste übergibt jedes Fahrzeug an
@@ -280,3 +287,15 @@ und Statuswechsel sind weiterhin offen.
   den aktuellen Stand im Projektplan.
 
 Beispiele: [ReservationServiceTest](../backend/src/test/java/ch/golders/backend/application/ReservationServiceTest.java).
+
+## 2026-12-21 – Fahrzeugkarte wiederverwenden
+
+- VehicleItem wird für die Fahrzeugliste und die Anzeige des ausgewählten Fahrzeugs verwendet. Das vermeidet doppelte Darstellung.
+- Als nächster Schritt wurde ein separates Reservierungsformular mit Start- und Endzeit vorgeschlagen. Die Eingaben sollen in React-State verwaltet werden.
+- Die Wiederverwendung wurde im Code geprüft. Die Umsetzung des Formulars und die Browserprüfung stehen aus.
+
+## 2026-12-21 – Reservierungsansicht prüfen
+
+- VehicleItem dient der Auswahl, VehicleDetails zeigt die Details. ReservationForm hält die beiden Eingaben im lokalen State.
+- Als Nächstes die Reihenfolge der Zeitpunkte prüfen und erklären, wann die Eingaben beim Fahrzeugwechsel erhalten bleiben.
+- TypeScript und Vite-Build erfolgreich. Neun Backend-Tests in einer Arbeitskopie erfolgreich. ESLint meldet drei Fehler in Vorlagendateien. Browserprüfung steht aus.

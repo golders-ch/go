@@ -11,17 +11,10 @@ noch ohne API-Aufrufe          Domänenmodell → Service → In-Memory-Reposito
 
 ### Frontend
 
-- React 19 und TypeScript mit Vite.
-- Tailwind CSS und shadcn/ui-Komponenten.
-- React Router und React Query sind in der Vorlage eingerichtet.
-- Die Startseite kombiniert die Power-Apps-Code-App-Demoseite mit einer
-  einfachen Textliste aus drei lokalen Beispielsfahrzeugen. `HomePage` bildet
-  die Liste mit `map` auf `VehicleItem`-Komponenten ab; jede Komponente erhält
-  ein Fahrzeug und eine Auswahlfunktion als Props. Die Auswahlfunktion setzt
-  die Fahrzeug-ID im lokalen State von `HomePage`, wo die ID angezeigt wird.
-  Die lokale Auswahl wurde für alle drei Beispiele im Browser überprüft; sie
-  ist noch nicht mit dem Backend verbunden.
-- Eine Reservierungsansicht und eine Backend-Anbindung fehlen noch.
+- React 19 und TypeScript mit Vite, Tailwind CSS und der vorhandenen UI-Vorlage.
+- HomePage verwaltet die ausgewählte Fahrzeug-ID mit useState. vehicles.find ermittelt das zugehörige Objekt.
+- VehicleItem zeigt die auswählbaren Karten in einem scrollbaren Grid. VehicleDetails zeigt das ausgewählte Fahrzeug.
+- ReservationForm verwaltet Start und Ende lokal mit useState. Es fehlen noch Zeitraumprüfung, Absenden und die Verbindung zur API.
 
 ### Backend
 
@@ -82,5 +75,5 @@ React-/TypeScript-Oberfläche
 - Der Reservierungsservice setzt noch keine Statuswechsel um und aktualisiert
   den Fahrzeugstatus nicht.
 - API, Swagger, Datenbankschema, JDBC-Repositories und H2 fehlen.
-- Das Frontend verwendet die Demo-Vorlage und kommuniziert nicht mit dem
+- Das Frontend verwendet lokale Beispieldaten und kommuniziert nicht mit dem
   Backend.

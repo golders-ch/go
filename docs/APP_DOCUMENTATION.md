@@ -16,8 +16,8 @@ ausführen.
   zugehörigen Enums sind vorhanden.
 - Repository-Schnittstellen und In-Memory-Implementierungen für Fahrzeuge,
   Mitarbeitende und Reservierungen sind vorhanden.
-- `Reservation` lehnt einen Startzeitpunkt nach dem Endzeitpunkt ab. Gleiche
-  Start- und Endzeitpunkte werden vom Konstruktor derzeit nicht abgelehnt.
+- `Reservation` verlangt einen Startzeitpunkt vor dem Endzeitpunkt. Gleiche
+  Start- und Endzeitpunkte werden vom Konstruktor abgelehnt.
 - `ReservationService.reserve(...)` weist zeitliche Überschneidungen für
   dasselbe Fahrzeug zurück. Direkt aneinandergrenzende Reservierungen und
   Reservierungen für verschiedene Fahrzeuge sind erlaubt. Stornierte
@@ -27,21 +27,10 @@ ausführen.
 
 ### Frontend
 
-- Die Power-Apps-Code-App-Vorlage startet mit React, Vite und der vorhandenen
-  UI-Bibliothek.
-- Die Startseite zeigt noch die Power-Apps-/React-Demoinhalte und einen
-  Beispielzähler. Zusätzlich definiert sie einen TypeScript-Typ `Vehicle` und
-  zeigt drei fest im Frontend eingetragene Beispielsfahrzeuge mit Marke,
-  Modell, Kennzeichen und Status als Textliste an. Der Frontend-Build und die
-  Darstellung vor Einführung der Auswahl wurden am 2026-11-30 laut Rückmeldung
-  überprüft.
-- Ein Auswahl-Button je Fahrzeug setzt die ausgewählte ID im lokalen
-  React-State; diese wird unter der Liste angezeigt. Laut Rückmeldung wurde die
-  Auswahl aller drei Fahrzeuge im Browser geprüft; der aktuelle Frontend-Build
-  war am 2026-11-30 erfolgreich. Die Auswahl erstellt keine Reservierung und
-  wird nicht dauerhaft gespeichert.
-- Es bestehen keine vollständigen Reservierungsabläufe und keine Verbindung zur
-  Backend-Anwendung.
+- Die Startseite zeigt drei lokale Beispielsfahrzeuge als auswählbare Karten in einer scrollbaren Liste.
+- Die Auswahl speichert die Fahrzeug-ID im React-State. Im zweiten Bereich erscheinen das Formular für Start und Ende sowie die Fahrzeugdetails.
+- Die Datumsfelder werden lokal im State gehalten. Prüfung, Absenden und Backend-Anbindung fehlen noch.
+- Am 2026-12-21 waren TypeScript-Prüfung und Vite-Produktions-Build erfolgreich. ESLint meldete drei Fehler in Vorlagendateien. Eine Browserprüfung dieses Stands steht aus.
 
 ## Noch nicht implementiert
 

@@ -14,7 +14,7 @@ public class Reservation {
     public Reservation(String id, String reservationNumber, LocalDateTime startDateTime, LocalDateTime endDateTime,
             ReservationStatus status, Vehicle vehicle, Employee employee) {
 
-        if (startDateTime.isAfter(endDateTime)) {
+        if (startDateTime.isAfter(endDateTime) || startDateTime.isEqual(endDateTime)) {
             throw new IllegalArgumentException("The start date and time must be before the end date and time.");
         }
 

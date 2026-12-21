@@ -33,3 +33,4 @@ backend/src/main/resources/application-local.yaml
 .DS_Store
 Thumbs.db
 
+/AGENTS.md

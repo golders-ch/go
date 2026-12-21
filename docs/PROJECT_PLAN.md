@@ -1,5 +1,18 @@
 # Projektplan GO
 
+### 2026-12-21 – Stand der Reservierungsansicht
+
+Fahrzeugliste, Detailkarte und lokale Datumsfelder sind im Frontend vorhanden. TypeScript und Vite-Build waren erfolgreich. ESLint meldet drei Fehler in Vorlagendateien. Die Browserprüfung steht aus. Als Nächstes folgen Zeitraumprüfung und lokale Bestätigung, danach die Backend-Anbindung.
+
+Die Zeitraumprüfung in Reservation lehnt nun auch gleiche Zeitpunkte ab. Neun bestehende Backend-Tests liefen in einer Arbeitskopie erfolgreich. Ein eigener Test für gleiche Zeitpunkte fehlt noch.
+
+### 2026-12-21 – Fahrzeugdetails bei Auswahl
+
+Die Startseite ermittelt das ausgewählte Fahrzeug mit find und zeigt seine
+Details bedingt an. Die Implementierung wurde im Code geprüft. Formular,
+Backend-Anbindung und Browserprüfung dieses Schritts stehen noch aus.
+
+
 ## Projektziel
 
 Firmeninternes Fahrzeugvermietungssystem für Golders.ch. Mitarbeitende können
@@ -86,8 +99,13 @@ React-Komponenten, JSX und die Darstellung von Listen geübt.
 Die Beispieldaten sind vorläufig: Eine Backend-API existiert noch nicht.
 Persistenz und Geschäftsregeln bleiben Aufgaben des Backends.
 
-**Nächster Schritt:** Die Fahrzeugauswahl als Grundlage für das
-Reservierungsformular weiterentwickeln.
+Die Power-Apps-/React-Demoelemente wurden aus der Startseite entfernt. Ein
+Seitentitel ist ergänzt; die Fahrzeuge erscheinen aber weiterhin als einfache
+Textzeilen.
+
+**Nächster Schritt:** `VehicleItem` als übersichtliche Fahrzeugkarte gestalten
+und die vorhandenen Fahrzeugangaben lesbar gliedern. Die Auswahl bleibt dabei
+erhalten. Erst danach folgt das Reservierungsformular.
 
 **Verifikation:** Die Auswahl aller drei Beispielsfahrzeuge wurde laut
 Rückmeldung am 30. November im Browser geprüft; der aktuelle Frontend-Build
