@@ -299,3 +299,9 @@ Beispiele: [ReservationServiceTest](../backend/src/test/java/ch/golders/backend/
 - VehicleItem dient der Auswahl, VehicleDetails zeigt die Details. ReservationForm hält die beiden Eingaben im lokalen State.
 - Als Nächstes die Reihenfolge der Zeitpunkte prüfen und erklären, wann die Eingaben beim Fahrzeugwechsel erhalten bleiben.
 - TypeScript und Vite-Build erfolgreich. Neun Backend-Tests in einer Arbeitskopie erfolgreich. ESLint meldet drei Fehler in Vorlagendateien. Browserprüfung steht aus.
+
+## 2026-12-21 – Zeitraumprüfung im Frontend
+
+- Die Eingaben haben min- und max-Grenzen. Eine bedingte Meldung prüft, ob der Start nach dem Ende liegt. Gleiche Zeitpunkte und leere Eingaben sind noch offen.
+- Nächster Lernschritt: Strenge Reihenfolge prüfen und den Reservierungsbutton mit den Eingaben verbinden.
+- TypeScript und Vite-Build erfolgreich. ESLint meldet weiterhin drei Fehler in Vorlagendateien.

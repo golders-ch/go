@@ -298,3 +298,7 @@ nicht abgeschlossenes zählt noch nicht. Berechnung:
 Gewichte und Teilziele werden bei Änderungen des Projektumfangs überprüft; die
 Prozentzahl kann dadurch auch rückwirkend sinken oder steigen. Die
 Planungshistorie hält wesentliche solche Änderungen fest.
+
+## Tagesstand 2026-12-21 – Reservierungsformular
+
+Fahrzeugauswahl und Datumsfelder sind vorhanden. Erste Zeitraumhinweise sind umgesetzt. Gleichheit und Pflichtfelder sowie die Prüfung beim Absenden fehlen noch. Der Button zeigt derzeit eine Meldung ohne Speicherung. TypeScript und Vite-Build waren erfolgreich.

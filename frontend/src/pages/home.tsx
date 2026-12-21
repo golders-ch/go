@@ -56,6 +56,7 @@ const vehicles: Vehicle[] = [
   }
 ];
 
+
 const VehicleItem = ({ vehicle, onSelect }: {
   vehicle: Vehicle;
   onSelect: () => void;
@@ -96,75 +97,71 @@ const VehicleItem = ({ vehicle, onSelect }: {
 )
 
 
-
 const VehicleDetails = ({ vehicle, onSelect } : { vehicle: Vehicle; onSelect: () => void }) => (
-  <> 
-  
-<div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+<>  
+  <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
 
-  <div className="flex items-start justify-between mb-4">
-    <div>
-      <h3 className="text-xl font-bold text-gray-900">
-        {vehicle.make}
-      </h3>
-      <p className="text-sm text-gray-500">
-        {vehicle.model}
-      </p>
+    <div className="flex items-start justify-between mb-4">
+      <div>
+        <h3 className="text-xl font-bold text-gray-900">
+          {vehicle.make}
+        </h3>
+        <p className="text-sm text-gray-500">
+          {vehicle.model}
+        </p>
+      </div>
+
+      <span className={
+        `rounded-full px-3 py-1 text-xs font-semibold ${
+          vehicle.status === "AVAILABLE"
+            ? "bg-green-100 text-green-700"
+            : "bg-gray-100 text-gray-700"
+        }`
+      }>
+        {vehicle.status}
+      </span>
     </div>
+      <div className="grid grid-cols-2 gap-3 border-t pt-4 text-sm">
+        <div>
+          <p className="text-gray-500">License Plate</p>
+          <p className="font-medium">{vehicle.licensePlate}</p>
+        </div>
+        <div>
+          <p className="text-gray-500">Seats</p>
+          <p className="font-medium">{vehicle.seats}</p>
+        </div>
+        <div>
+          <p className="text-gray-500">Doors</p>
+          <p className="font-medium">{vehicle.doors}</p>
+        </div>
+        <div>
+          <p className="text-gray-500">Fuel Type</p>
+          <p className="font-medium">{vehicle.fuelType}</p>
+        </div>
+        <div>
+          <p className="text-gray-500">Payload Capacity</p>
+          <p className="font-medium">{vehicle.payloadCapacity}</p>
+        </div>
+        <div>
+          <p className="text-gray-500">Cargo Volume</p>
+          <p className="font-medium">{vehicle.cargoVolume}</p>
+        </div>
+      </div>
 
-    <span className={
-      `rounded-full px-3 py-1 text-xs font-semibold ${
-        vehicle.status === "AVAILABLE"
-          ? "bg-green-100 text-green-700"
-          : "bg-gray-100 text-gray-700"
-      }`
-    }>
-      {vehicle.status}
-    </span>
-  </div>
-    <div className="grid grid-cols-2 gap-3 border-t pt-4 text-sm">
-      <div>
-        <p className="text-gray-500">License Plate</p>
-        <p className="font-medium">{vehicle.licensePlate}</p>
-      </div>
-      <div>
-        <p className="text-gray-500">Seats</p>
-        <p className="font-medium">{vehicle.seats}</p>
-      </div>
-      <div>
-        <p className="text-gray-500">Doors</p>
-        <p className="font-medium">{vehicle.doors}</p>
-      </div>
-      <div>
-        <p className="text-gray-500">Fuel Type</p>
-        <p className="font-medium">{vehicle.fuelType}</p>
-      </div>
-      <div>
-        <p className="text-gray-500">Payload Capacity</p>
-        <p className="font-medium">{vehicle.payloadCapacity}</p>
-      </div>
-      <div>
-        <p className="text-gray-500">Cargo Volume</p>
-        <p className="font-medium">{vehicle.cargoVolume}</p>
-      </div>
+      <button
+        type="button"
+        onClick={onSelect}
+        className="mt-4 w-full rounded-lg bg-teal-600 px-4 py-2
+                  font-medium text-white hover:bg-teal-700"
+      >
+        Reserve Vehicle
+      </button>
+
     </div>
-
-    <button
-      type="button"
-      onClick={onSelect}
-      className="mt-4 w-full rounded-lg bg-teal-600 px-4 py-2
-                font-medium text-white hover:bg-teal-700"
-    >
-      Select vehicle
-    </button>
-
-  </div>
   </>
 )
 
-const ReservationForm = () => {
-  const [startDateTime, setStartDateTime] = useState("")
-  const [endDateTime, setEndDateTime] = useState("")
+const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndDateTime }: { startDateTime: string, endDateTime: string, setStartDateTime: (value: string) => void, setEndDateTime: (value: string) => void }) => {
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
@@ -181,9 +178,13 @@ const ReservationForm = () => {
             id="start"
             type="datetime-local"
             value={startDateTime}
+            max={endDateTime}
             onChange={(event) => setStartDateTime(event.target.value)}
             className="w-full rounded-lg border border-gray-300 p-2"
           />
+          {startDateTime && endDateTime && new Date(startDateTime) >= new Date(endDateTime) && (
+            <p className="text-red-500 text-sm mt-1">Start date must be before end date</p>
+          )}
         </div>
 
         <div>
@@ -194,18 +195,33 @@ const ReservationForm = () => {
             id="end"
             type="datetime-local"
             value={endDateTime}
+            min={startDateTime}
             onChange={(event) => setEndDateTime(event.target.value)}
             className="w-full rounded-lg border border-gray-300 p-2"
           />
+          {startDateTime && endDateTime && new Date(startDateTime) >= new Date(endDateTime) && (
+            <p className="text-red-500 text-sm mt-1">Start date must be before end date</p>
+          )}
         </div>
       </div>
     </div>
   )
 };
 
+function reserveVehicle(startDateTime: string, endDateTime: string) {
+  if (!startDateTime || !endDateTime || new Date(startDateTime) >= new Date(endDateTime)) {
+    alert("Invalid reservation period!");
+    return;
+  } else {
+    alert("Vehicle reserved successfully!");
+  }
+}
+
 export default function HomePage() {
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>("");
   const selectedVehicle = vehicles.find(vehicle => vehicle.id === selectedVehicleId);
+  const [startDateTime, setStartDateTime] = useState("");
+  const [endDateTime, setEndDateTime] = useState("");
 
   return (
     <>
@@ -236,8 +252,8 @@ export default function HomePage() {
       <div className="col-span-1 bg-gray-50 gap-2 flex flex-col">
         {selectedVehicle && (
           <>
-            <ReservationForm />
-            <VehicleDetails vehicle={selectedVehicle} onSelect={() => setSelectedVehicleId(selectedVehicle.id)} />
+            <ReservationForm startDateTime={startDateTime} endDateTime={endDateTime} setStartDateTime={setStartDateTime} setEndDateTime={setEndDateTime} />
+            <VehicleDetails vehicle={selectedVehicle} onSelect={() => reserveVehicle(startDateTime, endDateTime)} />
           </>
         )}
       </div>
