@@ -305,3 +305,13 @@ Beispiele: [ReservationServiceTest](../backend/src/test/java/ch/golders/backend/
 - Die Eingaben haben min- und max-Grenzen. Eine bedingte Meldung prüft, ob der Start nach dem Ende liegt. Gleiche Zeitpunkte und leere Eingaben sind noch offen.
 - Nächster Lernschritt: Strenge Reihenfolge prüfen und den Reservierungsbutton mit den Eingaben verbinden.
 - TypeScript und Vite-Build erfolgreich. ESLint meldet weiterhin drei Fehler in Vorlagendateien.
+
+## 2026-12-21 – State zwischen Komponenten
+
+- HomePage verwaltet beide Zeitpunkte. ReservationForm erhält Werte und Setter als Props und aktualisiert sie bei Eingaben. Der Reservierungsbutton liest dieselben Werte.
+- TypeScript wurde erfolgreich geprüft. Die Erfolgsanzeige speichert weiterhin keine Reservierung.
+
+## 2026-12-21 – Feldbezogene Validierung
+
+- Fehlende Eingaben werden nach einem Reservierungsversuch am jeweiligen Feld angezeigt. Eine falsche Reihenfolge wird beim Endfeld gemeldet.
+- Der gemeinsame State steuert die Anzeige. Der Erfolgshinweis bleibt eine Simulation. TypeScript wurde erfolgreich geprüft.

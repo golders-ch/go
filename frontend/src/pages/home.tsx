@@ -161,7 +161,7 @@ const VehicleDetails = ({ vehicle, onSelect } : { vehicle: Vehicle; onSelect: ()
   </>
 )
 
-const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndDateTime }: { startDateTime: string, endDateTime: string, setStartDateTime: (value: string) => void, setEndDateTime: (value: string) => void }) => {
+const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndDateTime, attempted }: { startDateTime: string, endDateTime: string, setStartDateTime: (value: string) => void, setEndDateTime: (value: string) => void, attempted: boolean }) => {
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
@@ -182,8 +182,8 @@ const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndD
             onChange={(event) => setStartDateTime(event.target.value)}
             className="w-full rounded-lg border border-gray-300 p-2"
           />
-          {startDateTime && endDateTime && new Date(startDateTime) >= new Date(endDateTime) && (
-            <p className="text-red-500 text-sm mt-1">Start date must be before end date</p>
+          {attempted && !startDateTime && (
+            <p className="text-red-500 text-sm mt-1">Please enter a start date.</p>
           )}
         </div>
 
@@ -199,8 +199,11 @@ const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndD
             onChange={(event) => setEndDateTime(event.target.value)}
             className="w-full rounded-lg border border-gray-300 p-2"
           />
+          {attempted && !endDateTime && (
+            <p className="text-red-500 text-sm mt-1">Please enter an end date.</p>
+          )}
           {startDateTime && endDateTime && new Date(startDateTime) >= new Date(endDateTime) && (
-            <p className="text-red-500 text-sm mt-1">Start date must be before end date</p>
+            <p className="text-red-500 text-sm mt-1">End date must be after start date.</p>
           )}
         </div>
       </div>
@@ -218,6 +221,7 @@ function reserveVehicle(startDateTime: string, endDateTime: string) {
 }
 
 export default function HomePage() {
+  const [attempted, setAttempted] = useState(false);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>("");
   const selectedVehicle = vehicles.find(vehicle => vehicle.id === selectedVehicleId);
   const [startDateTime, setStartDateTime] = useState("");
@@ -252,8 +256,13 @@ export default function HomePage() {
       <div className="col-span-1 bg-gray-50 gap-2 flex flex-col">
         {selectedVehicle && (
           <>
-            <ReservationForm startDateTime={startDateTime} endDateTime={endDateTime} setStartDateTime={setStartDateTime} setEndDateTime={setEndDateTime} />
-            <VehicleDetails vehicle={selectedVehicle} onSelect={() => reserveVehicle(startDateTime, endDateTime)} />
+            <ReservationForm attempted={attempted} startDateTime={startDateTime} endDateTime={endDateTime} setStartDateTime={setStartDateTime} setEndDateTime={setEndDateTime} />
+            <VehicleDetails vehicle={selectedVehicle} onSelect={() => {
+              setAttempted(true);
+              if (startDateTime && endDateTime && new Date(startDateTime) < new Date(endDateTime)) {
+                reserveVehicle(startDateTime, endDateTime);
+              }
+            }} />
           </>
         )}
       </div>

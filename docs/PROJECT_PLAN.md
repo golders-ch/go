@@ -302,3 +302,11 @@ Planungshistorie hält wesentliche solche Änderungen fest.
 ## Tagesstand 2026-12-21 – Reservierungsformular
 
 Fahrzeugauswahl und Datumsfelder sind vorhanden. Erste Zeitraumhinweise sind umgesetzt. Gleichheit und Pflichtfelder sowie die Prüfung beim Absenden fehlen noch. Der Button zeigt derzeit eine Meldung ohne Speicherung. TypeScript und Vite-Build waren erfolgreich.
+
+### Tagesstand – Gemeinsamer Formular-State
+
+Die Zeitpunkte werden in HomePage verwaltet und ans Formular weitergegeben. Der Button prüft leere und falsch geordnete Zeiträume. Die Erfolgsmeldung ist vorläufig. Browserprüfung und Backend-Anbindung bleiben offen.
+
+### Tagesstand – Feldvalidierung korrigiert
+
+Fehlende Start- und Endwerte erhalten eigene Meldungen. Die Reihenfolge wird am Endfeld geprüft. Der Button reagiert nur bei gültigem Zeitraum. TypeScript erfolgreich; Browserprüfung steht aus.
