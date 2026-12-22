@@ -15,6 +15,10 @@ public class Vehicle {
     private VehicleStatus status;
 
     public Vehicle(String id, String make, String model, int seats, int doors, String transmission, String licensePlate, double payloadCapacity, double cargoVolume, FuelType fuelType) {
+        this(id, make, model, seats, doors, transmission, licensePlate, payloadCapacity, cargoVolume, fuelType, VehicleStatus.AVAILABLE);
+    }
+
+    public Vehicle(String id, String make, String model, int seats, int doors, String transmission, String licensePlate, double payloadCapacity, double cargoVolume, FuelType fuelType, VehicleStatus status) {
         this.id = id;
         this.make = make;
         this.model = model;
@@ -25,7 +29,7 @@ public class Vehicle {
         this.payloadCapacity = payloadCapacity;
         this.cargoVolume = cargoVolume;
         this.fuelType = fuelType;
-        this.status = VehicleStatus.AVAILABLE;
+        this.status = status;
     }
 
     public String getId() {

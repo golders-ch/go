@@ -331,3 +331,11 @@ Besprochen wurden die H2-Verbindung über Spring Boot, die Initialisierung mit s
 ## 2026-12-22 – H2-Shell
 
 Besprochen wurden der Java-Start der H2-Shell, die Verbindung zur lokalen Datenbank und die Abfrage der Tabellennamen. Die Abfrage lieferte die drei erwarteten Tabellen. Eine Anleitung steht in H2_DATABASE_GUIDE.md.
+
+## JDBC-Repository – nächstes Lernziel
+
+Die Methoden findById, findAll und delete sowie die Umwandlung eines ResultSet in Vehicle sind nun implementiert und getestet. Als nächstes gemeinsam die Zuordnung der Spalten, die Suche ohne Treffer und die Übergabe des Fahrzeugstatus erklären. Verständnis dieser neuen Methoden ist noch nicht bestätigt.
+
+### Spring-Registrierung des Fahrzeug-Repository
+
+Im Fahrzeug-Repository wurde @Repository ergänzt. Beim nächsten Einstieg kann die Erstellung durch Spring und die Übergabe des JdbcTemplate gemeinsam besprochen werden.

@@ -322,3 +322,15 @@ Die lokale H2-Datei wurde angelegt. Die manuelle Abfrage in der H2-Shell zeigte 
 ### 2026-12-22 – Nächster Schritt Fahrzeug-Repository
 
 Die Rollen von VehicleRepository und InMemoryVehicleRepository wurden besprochen. Als nächstes JdbcVehicleRepository mit demselben Interface und JdbcTemplate schrittweise umsetzen. Danach die Spring-Verdrahtung auf die JDBC-Implementierung umstellen und das Speichern sowie Auslesen testen. Die Umsetzung ist noch offen.
+
+### JDBC-Fahrzeug speichern vorbereitet
+
+Die save-Methode in JdbcVehicleRepository verwendet nun ein INSERT mit allen elf Spalten des Schemas und den zugehörigen Fahrzeugwerten. findById, findAll und delete sowie die Spring-Verdrahtung und Tests stehen noch aus. INSERT allein ersetzt vorhandene Datensätze mit gleicher ID noch nicht.
+
+### JDBC-Fahrzeug-Repository ergänzt
+
+FindById, findAll und delete sowie die Abbildung von Datenbankzeilen auf Vehicle sind implementiert. Ein zusätzlicher Vehicle-Konstruktor übernimmt den gespeicherten Status. Ein isolierter H2-Test prüft Speichern, Lesen, Status und Löschen. Der Maven-Testlauf war erfolgreich, 10 Tests bestanden. Die Spring-Verdrahtung und das Verhalten von save bei bereits vorhandenen IDs sind noch offen.
+
+### Fahrzeug-Repository bei Spring registriert
+
+JdbcVehicleRepository ist mit @Repository registriert. Die In-Memory-Fahrzeugklasse bleibt ohne Spring-Registrierung. Der Maven-Testlauf war erfolgreich (10 Tests). Weitere Repositories und die Fachlogik wurden nicht umgestellt.
