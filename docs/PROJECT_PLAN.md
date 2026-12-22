@@ -310,3 +310,15 @@ Die Zeitpunkte werden in HomePage verwaltet und ans Formular weitergegeben. Der 
 ### Tagesstand – Feldvalidierung korrigiert
 
 Fehlende Start- und Endwerte erhalten eigene Meldungen. Die Reihenfolge wird am Endfeld geprüft. Der Button reagiert nur bei gültigem Zeitraum. TypeScript erfolgreich; Browserprüfung steht aus.
+
+## 2026-12-22 – H2-Schema vorbereitet
+
+JDBC und H2 in der POM ergänzt und die lokale Dateidatenbank konfiguriert. Das SQL-Schema enthält Tabellen für Fahrzeuge, Mitarbeitende und Reservierungen inklusive Fremdschlüsseln. Datentypen und eindeutige Schlüssel wurden mit dem Domänenmodell abgeglichen. Der Start mit H2 und die Datenbanktests stehen noch aus.
+
+### H2-Start und Tabellen geprüft
+
+Die lokale H2-Datei wurde angelegt. Die manuelle Abfrage in der H2-Shell zeigte VEHICLE, EMPLOYEE und RESERVATION. Spalten und Fremdschlüssel wurden noch nicht separat geprüft. Nächster Schritt ist die JDBC-Implementierung des VehicleRepository mit Tests.
+
+### 2026-12-22 – Nächster Schritt Fahrzeug-Repository
+
+Die Rollen von VehicleRepository und InMemoryVehicleRepository wurden besprochen. Als nächstes JdbcVehicleRepository mit demselben Interface und JdbcTemplate schrittweise umsetzen. Danach die Spring-Verdrahtung auf die JDBC-Implementierung umstellen und das Speichern sowie Auslesen testen. Die Umsetzung ist noch offen.

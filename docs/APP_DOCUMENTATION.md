@@ -52,3 +52,5 @@ ausführen.
 
 Weitere Architekturdetails und die nächsten Entwicklungsschritte stehen in
 [ARCHITECTURE.md](./ARCHITECTURE.md) und [PROJECT_PLAN.md](./PROJECT_PLAN.md).
+
+Lokaler Datenbankzugriff mit der H2-Shell ist in [H2_DATABASE_GUIDE.md](./H2_DATABASE_GUIDE.md) beschrieben.

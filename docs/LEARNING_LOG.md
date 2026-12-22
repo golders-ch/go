@@ -1,5 +1,13 @@
 # Lernjournal
 
+## 2026-12-22 – Repository und Anwendungsschichten
+
+- Die Rollen von Domain, Application und Infrastructure wurden am Reservierungsablauf besprochen. Die Application koordiniert den Ablauf über Repository-Interfaces und fachliche Regeln.
+- Der Unterschied zwischen Interface und Repository wurde besprochen. Das Interface beschreibt die Methoden, ein Repository übernimmt den Zugriff auf gespeicherte Fachobjekte.
+- Der Lernende hat erklärt, dass InMemoryVehicleRepository eine konkrete Klasse mit einer HashMap ist und die im VehicleRepository vorgegebenen Methoden zum Speichern, Finden und Löschen umsetzt.
+- Als nächstes anhand von JdbcVehicleRepository üben, wie derselbe Vertrag mit H2 und JdbcTemplate umgesetzt wird. Die JDBC-Implementierung und ihre Tests stehen noch aus.
+
+
 ## 2026-12-21 – Bedingte Darstellung in React
 
 - vehicles.find sucht anhand der ausgewählten ID das erste passende Fahrzeug und liefert sonst undefined.
@@ -315,3 +323,11 @@ Beispiele: [ReservationServiceTest](../backend/src/test/java/ch/golders/backend/
 
 - Fehlende Eingaben werden nach einem Reservierungsversuch am jeweiligen Feld angezeigt. Eine falsche Reihenfolge wird beim Endfeld gemeldet.
 - Der gemeinsame State steuert die Anzeige. Der Erfolgshinweis bleibt eine Simulation. TypeScript wurde erfolgreich geprüft.
+
+## 2026-12-22 – SQL-Schema und H2
+
+Besprochen wurden die H2-Verbindung über Spring Boot, die Initialisierung mit schema.sql sowie Primärschlüssel, Fremdschlüssel, NOT NULL und UNIQUE. Als nächstes die Beziehungen zwischen den drei Tabellen gemeinsam erklären und den Start prüfen. Das Verständnis ist noch nicht bestätigt.
+
+## 2026-12-22 – H2-Shell
+
+Besprochen wurden der Java-Start der H2-Shell, die Verbindung zur lokalen Datenbank und die Abfrage der Tabellennamen. Die Abfrage lieferte die drei erwarteten Tabellen. Eine Anleitung steht in H2_DATABASE_GUIDE.md.
