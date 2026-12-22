@@ -334,3 +334,7 @@ FindById, findAll und delete sowie die Abbildung von Datenbankzeilen auf Vehicle
 ### Fahrzeug-Repository bei Spring registriert
 
 JdbcVehicleRepository ist mit @Repository registriert. Die In-Memory-Fahrzeugklasse bleibt ohne Spring-Registrierung. Der Maven-Testlauf war erfolgreich (10 Tests). Weitere Repositories und die Fachlogik wurden nicht umgestellt.
+
+### Fortschrittsschätzung 2026-12-22
+
+Mit den bisherigen Gewichten ergibt sich grob 47 % statt der früheren 34 %. H2-Konfiguration und Start sowie das SQL-Schema zählen nun als 2 von 4 H2-Teilzielen (zusätzlich 7,5 Prozentpunkte). Das lokale Reservierungsformular zählt als zweites von 4 Frontend-Teilzielen (zusätzlich 5 Prozentpunkte); Browserprüfung und API-Anbindung stehen noch aus. Die Fahrzeug-JDBC-Implementierung ist registriert und isoliert getestet, die vollständige Umstellung aller Repositories und der Persistenztest über einen Neustart stehen noch aus. Die übrigen Meilensteine bleiben unverändert. Die Zahl ist eine Planungsschätzung.
