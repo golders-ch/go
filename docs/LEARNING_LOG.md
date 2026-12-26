@@ -400,3 +400,31 @@ Die Testklasse enthält gültige Konstruktion, einzelne ungültige Pflichtwerte 
 ## 2026-12-26 – Service-Stornierungstest geprüft
 
 Der neue Test speichert eine provisorische Reservierung, ruft den Service zum Stornieren auf und prüft den gefundenen Status. Alle acht Service-Tests liefen erfolgreich. Da das In-Memory-Repository dieselbe Objektinstanz hält, beweist die Statusprüfung allein keinen erneuten save-Aufruf. Ein gezielter Aufruf- oder Persistenztest bleibt sinnvoll. Verständnis noch nicht gesondert bestätigt.
+
+## 2026-12-26 – Service-Test für aktive Reservierungen geprüft
+
+Der neue Test verwendet eine eigene aktive Reservierung, erwartet beim Stornieren eine IllegalStateException und prüft den unveränderten Status. Im Code geprüft; bei dieser Durchsicht kein Testlauf.
+
+## 2026-12-26 – Bestätigung geprüft
+
+Die neue confirm-Methode wurde gelesen. CONFIRMED, CANCELLED und COMPLETED werden abgewiesen; ACTIVE fällt noch durch und würde fälschlich bestätigt. Nächster Schritt ist die Beschränkung auf PROVISIONAL. Tests bei dieser Durchsicht nicht ausgeführt.
+
+### Bestätigung auf erlaubten Übergang begrenzt
+
+Die gespeicherte confirm-Methode erlaubt nur PROVISIONAL nach CONFIRMED. Bereits bestätigte Reservierungen erhalten eine eigene Ausnahme, alle übrigen Status eine allgemeine Ausnahme. Code geprüft, Tests bei dieser Durchsicht nicht ausgeführt.
+
+### Service-Bestätigungstest durchgesehen
+
+Der neue Test bestätigt eine provisorische Reservierung über den Service und prüft den gefundenen Status. Die Service-Methode delegiert an die Reservierung und speichert danach. Die Statusprüfung allein belegt beim In-Memory-Repository keinen separaten save-Aufruf. Bei dieser Durchsicht keine Tests ausgeführt.
+
+### Service-Bestätigungsfälle geprüft
+
+Die Tests decken PROVISIONAL sowie die Ablehnung von CONFIRMED, ACTIVE, COMPLETED und CANCELLED ab. Alle 14 Service-Tests liefen erfolgreich. Bei Ablehnung wird auch der unveränderte Status geprüft. Die In-Memory-Statusprüfung belegt keinen separaten Speicheraufruf.
+
+### Aktivierung im Domain-Test geprüft
+
+Der neue Test erstellt eine bestätigte Reservierung, ruft activate direkt auf und prüft deren Status ACTIVE. Code durchgesehen; kein Testlauf bei dieser Durchsicht.
+
+### Aktivierungstests geprüft
+
+ReservationTest prüft den erfolgreichen Wechsel von CONFIRMED nach ACTIVE sowie die Ablehnung von PROVISIONAL, ACTIVE, COMPLETED und CANCELLED bei unverändertem Status. Alle 24 Domain-Tests liefen erfolgreich. Die Übernahme des Fahrzeugs im Service bleibt separat zu ergänzen.

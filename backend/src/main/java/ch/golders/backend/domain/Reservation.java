@@ -93,4 +93,22 @@ public class Reservation {
         }
         this.status = ReservationStatus.CANCELLED;
     }
+
+    public void confirm() {
+        if (this.status == ReservationStatus.PROVISIONAL) {
+            this.status = ReservationStatus.CONFIRMED;
+        } else if (this.status == ReservationStatus.CONFIRMED) {
+            throw new IllegalStateException("Reservation is already confirmed.");
+        } else {
+            throw new IllegalStateException("Reservation cannot be confirmed in the current status.");
+        }
+    }
+
+    public void activate() {
+        if (this.status == ReservationStatus.CONFIRMED) {
+            this.status = ReservationStatus.ACTIVE;
+        } else {
+            throw new IllegalStateException("Reservation cannot be activated in the current status.");
+        }
+    }
 }

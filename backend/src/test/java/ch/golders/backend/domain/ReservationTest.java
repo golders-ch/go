@@ -213,4 +213,58 @@ public class ReservationTest {
         });
         assertEquals(ReservationStatus.CANCELLED, reservation.getStatus());
     }
+
+    @Test
+    @DisplayName("Test activating a confirmed reservation")
+    public void testActivateConfirmed() {
+        Reservation reservation = createReservation(ReservationStatus.CONFIRMED);
+
+        reservation.activate();
+
+        assertEquals(ReservationStatus.ACTIVE, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting activation of a provisional reservation")
+    public void testCannotActivateProvisional() {
+        Reservation reservation = createReservation(ReservationStatus.PROVISIONAL);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.activate();
+        });
+        assertEquals(ReservationStatus.PROVISIONAL, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting activation of an active reservation")
+    public void testCannotActivateActive() {
+        Reservation reservation = createReservation(ReservationStatus.ACTIVE);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.activate();
+        });
+        assertEquals(ReservationStatus.ACTIVE, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting activation of a completed reservation")
+    public void testCannotActivateCompleted() {
+        Reservation reservation = createReservation(ReservationStatus.COMPLETED);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.activate();
+        });
+        assertEquals(ReservationStatus.COMPLETED, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting activation of a cancelled reservation")
+    public void testCannotActivateCancelled() {
+        Reservation reservation = createReservation(ReservationStatus.CANCELLED);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.activate();
+        });
+        assertEquals(ReservationStatus.CANCELLED, reservation.getStatus());
+    }
 }

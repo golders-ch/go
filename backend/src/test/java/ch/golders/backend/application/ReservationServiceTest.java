@@ -14,6 +14,8 @@ import ch.golders.backend.domain.Employee;
 import ch.golders.backend.domain.Role;
 import ch.golders.backend.infrastructure.InMemoryReservationRepository;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import ch.golders.backend.domain.VehicleRepository;
+import ch.golders.backend.infrastructure.InMemoryVehicleRepository;
 
 public class ReservationServiceTest {
 
@@ -48,14 +50,35 @@ public class ReservationServiceTest {
             startDateTime.plusMinutes(30),
             ReservationStatus.PROVISIONAL, vehicle1, employee);
 
+    private Reservation reservation8 = new Reservation("8", "8", startDateTime.minusMinutes(30),
+            startDateTime.plusMinutes(30),
+            ReservationStatus.ACTIVE, vehicle1, employee);
+
+    private Reservation reservation9 = new Reservation("9", "9", startDateTime.minusMinutes(30),
+            startDateTime.plusMinutes(30),
+            ReservationStatus.CONFIRMED, vehicle1, employee);
+
+    private Reservation reservation10 = new Reservation("10", "10", startDateTime.minusMinutes(30),
+            startDateTime.plusMinutes(30),
+            ReservationStatus.COMPLETED, vehicle1, employee);
+
+    private Reservation reservation11 = new Reservation("11", "11", startDateTime.minusMinutes(30),
+            startDateTime.plusMinutes(30),
+            ReservationStatus.CANCELLED, vehicle1, employee);
+
     private ReservationRepository reservationRepository = new InMemoryReservationRepository();
+    private VehicleRepository vehicleRepository = new InMemoryVehicleRepository();
+    {
+        vehicleRepository.save(vehicle1);
+        vehicleRepository.save(vehicle2);
+    }
 
     // Test cases for ReservationService
 
     @Test
     @DisplayName("Test reserving a single reservation")
     void testReserve() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationService.reserve(reservation1);
         Reservation savedReservation = reservationRepository.findById("1");
         assertSame(reservation1, savedReservation);
@@ -64,7 +87,7 @@ public class ReservationServiceTest {
     @DisplayName("Test reserving overlapping reservations")
     @Test
     void testReserveOverlapping() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationService.reserve(reservation1);
         assertThrows(IllegalStateException.class, () -> reservationService.reserve(reservation2));
     }
@@ -72,7 +95,7 @@ public class ReservationServiceTest {
     @DisplayName("Test reserving adjacent reservations")
     @Test
     void testReserveAdjacentReservations() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationService.reserve(reservation1);
         reservationService.reserve(reservation3);
         Reservation savedReservation1 = reservationRepository.findById("1");
@@ -84,7 +107,7 @@ public class ReservationServiceTest {
     @DisplayName("Test cancelled reservation not blocking new reservations")
     @Test
     void testCancelledReservationDoesNotBlock() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationRepository.save(reservation4);
         reservationService.reserve(reservation1);
         Reservation savedReservation = reservationRepository.findById("1");
@@ -94,7 +117,7 @@ public class ReservationServiceTest {
     @DisplayName("Test overlapping reservations for different vehicles")
     @Test
     void testOverlappingReservationsForDifferentVehiclesAreAllowed() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationRepository.save(reservation1);
         reservationService.reserve(reservation5);
         Reservation savedReservation = reservationRepository.findById("1");
@@ -106,7 +129,7 @@ public class ReservationServiceTest {
     @DisplayName("Test partially overlapping reservations 1")
     @Test
     void testPartiallyOverlappingReservations1() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationService.reserve(reservation1);
         assertThrows(IllegalStateException.class, () -> reservationService.reserve(reservation6));
     }
@@ -114,7 +137,7 @@ public class ReservationServiceTest {
     @DisplayName("Test partially overlapping reservations 2")
     @Test
     void testPartiallyOverlappingReservations() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationService.reserve(reservation1);
         assertThrows(IllegalStateException.class, () -> reservationService.reserve(reservation7));
     }
@@ -122,11 +145,82 @@ public class ReservationServiceTest {
     @DisplayName("Cancelling and saving a provisional reservation")
     @Test
     void testCancelingAndSavingProvisionalReservation() {
-        ReservationService reservationService = new ReservationService(reservationRepository);
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
         reservationRepository.save(reservation1);
         reservationService.cancel(reservation1);
         Reservation savedReservation = reservationRepository.findById("1");
         assertEquals(ReservationStatus.CANCELLED, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting cancellation of an active reservation")
+    @Test
+    void testCannotCancelActive() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation8);
+        assertThrows(IllegalStateException.class, () -> reservationService.cancel(reservation8));
+        Reservation savedReservation = reservationRepository.findById("8");
+        assertEquals(ReservationStatus.ACTIVE, savedReservation.getStatus());
+    }
+
+    @DisplayName("Confirming a provisional reservation")
+    @Test
+    void testConfirmingProvisionalReservation() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation1);
+        reservationService.confirm(reservation1);
+        Reservation savedReservation = reservationRepository.findById("1");
+        assertEquals(ReservationStatus.CONFIRMED, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting confirmation of a Confirmed reservation")
+    @Test
+    void testCannotConfirmConfirmed() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation9);
+        assertThrows(IllegalStateException.class, () -> reservationService.confirm(reservation9));
+        Reservation savedReservation = reservationRepository.findById("9");
+        assertEquals(ReservationStatus.CONFIRMED, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting confirmation of a Cancelled reservation")
+    @Test
+    void testCannotConfirmCancelled() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+
+        reservationRepository.save(reservation11);
+        assertThrows(IllegalStateException.class, () -> reservationService.confirm(reservation11));
+        Reservation savedReservation = reservationRepository.findById("11");
+        assertEquals(ReservationStatus.CANCELLED, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting confirmation of an Active reservation")
+    @Test
+    void testCannotConfirmActive() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation8);
+        assertThrows(IllegalStateException.class, () -> reservationService.confirm(reservation8));
+        Reservation savedReservation = reservationRepository.findById("8");
+        assertEquals(ReservationStatus.ACTIVE, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting confirmation of a Completed reservation")
+    @Test
+    void testCannotConfirmCompleted() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation10);
+        assertThrows(IllegalStateException.class, () -> reservationService.confirm(reservation10));
+        Reservation savedReservation = reservationRepository.findById("10");
+        assertEquals(ReservationStatus.COMPLETED, savedReservation.getStatus());
+    }
+
+    @DisplayName("Activating a Confirmed reservation")
+    @Test
+    void testActivateConfirmed() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation9);
+        reservationService.activate(reservation9);
+        Reservation savedReservation = reservationRepository.findById("9");
+        assertEquals(ReservationStatus.ACTIVE, savedReservation.getStatus());
     }
 
 }

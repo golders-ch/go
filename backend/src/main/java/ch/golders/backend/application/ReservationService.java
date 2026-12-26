@@ -3,17 +3,23 @@ package ch.golders.backend.application;
 import ch.golders.backend.domain.ReservationRepository;
 import ch.golders.backend.domain.Reservation;
 import ch.golders.backend.domain.Vehicle;
+import ch.golders.backend.domain.VehicleStatus;
 import ch.golders.backend.domain.ReservationStatus;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import ch.golders.backend.domain.VehicleRepository;
 
 @Service
 public class ReservationService {
 
     private final ReservationRepository reservationRepository;
+    private final VehicleRepository vehicleRepository;
 
-    public ReservationService(ReservationRepository reservationRepository) {
+    public ReservationService(ReservationRepository reservationRepository, VehicleRepository vehicleRepository) {
         this.reservationRepository = reservationRepository;
+        this.vehicleRepository = vehicleRepository;
     }
 
     List<Reservation> getReservationsByVehicle(Vehicle vehicle) {
@@ -46,6 +52,25 @@ public class ReservationService {
     public void cancel(Reservation reservation) {
         reservation.cancel();
         reservationRepository.save(reservation);
+    }
+
+    public void confirm(Reservation reservation) {
+        reservation.confirm();
+        reservationRepository.save(reservation);
+    }
+
+    @Transactional
+    public void activate(Reservation reservation) {
+        if (reservation.getVehicle().getStatus() != VehicleStatus.AVAILABLE) {
+            throw new IllegalStateException("Vehicle is not available for rent.");
+        }
+        if (reservation.getStatus() != ReservationStatus.CONFIRMED) {
+            throw new IllegalStateException("Reservation is not confirmed.");
+        }
+        reservation.activate();
+        reservation.getVehicle().rent();
+        reservationRepository.save(reservation);
+        vehicleRepository.save(reservation.getVehicle());
     }
 
 }
