@@ -1,15 +1,10 @@
 # Frontend – Node.js / React / Vite
-frontend/node_modules/
-frontend/dist/
 frontend/build/
 
 # Frontend – lokale Konfiguration und Secrets
 frontend/.env
 frontend/.env.local
 frontend/.env.*.local
-
-# Backend – Maven / Spring Boot
-backend/target/
 
 # Backend – lokale Konfiguration und Secrets
 backend/.env
@@ -34,3 +29,50 @@ backend/src/main/resources/application-local.yaml
 Thumbs.db
 
 /AGENTS.md
+
+# Backend – Maven und Entwicklungsumgebungen
+/backend/**/HELP.md
+/backend/**/target/
+/backend/.mvn/wrapper/maven-wrapper.jar
+!/backend/**/src/main/**/target/
+!/backend/**/src/test/**/target/
+/backend/**/.apt_generated
+/backend/**/.classpath
+/backend/**/.factorypath
+/backend/**/.project
+/backend/**/.settings
+/backend/**/.springBeans
+/backend/**/.sts4-cache
+/backend/**/.idea
+/backend/**/*.iws
+/backend/**/*.ipr
+/backend/nbproject/private/
+/backend/nbbuild/
+/backend/dist/
+/backend/nbdist/
+/backend/.nb-gradle/
+/backend/**/build/
+!/backend/**/src/main/**/build/
+!/backend/**/src/test/**/build/
+/backend/**/.vscode/
+
+# Frontend – Node und Entwicklungsumgebungen
+/frontend/**/logs
+/frontend/**/npm-debug.log*
+/frontend/**/yarn-debug.log*
+/frontend/**/yarn-error.log*
+/frontend/**/pnpm-debug.log*
+/frontend/**/lerna-debug.log*
+/frontend/**/node_modules
+/frontend/**/dist
+/frontend/**/dist-ssr
+/frontend/**/*.local
+/frontend/.vscode/*
+!/frontend/.vscode/extensions.json
+/frontend/**/.idea
+/frontend/**/*.suo
+/frontend/**/*.ntvs*
+/frontend/**/*.njsproj
+/frontend/**/*.sln
+/frontend/**/*.sw?
+/frontend/.claude/settings.local.json
