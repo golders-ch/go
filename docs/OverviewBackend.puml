@@ -94,19 +94,19 @@ package "Domain" #E8F5E9 {
   Reservation "*" --> "1" Employee : reserved by
 }
 
-package "Infrastructure (current)" #FFF2CC {
+package "Infrastructure (test doubles)" #FFF2CC {
   class InMemoryReservationRepository
   class InMemoryVehicleRepository
   class InMemoryEmployeeRepository
   note bottom
-    Spring registers the in-memory implementations as repository beans.
+    Tests can instantiate these classes directly.
     They keep data in memory only; data is lost when the process stops.
   end note
 }
 
-package "Infrastructure (target)" #FFF2CC {
-  component "JdbcTemplate repositories" as JdbcRepositories <<planned>>
-  database "Local H2 file database" as H2 <<planned>>
+package "Infrastructure (current)" #FFF2CC {
+  component "JdbcTemplate repositories" as JdbcRepositories
+  database "Local H2 file database" as H2
   JdbcRepositories --> H2
 }
 
@@ -116,14 +116,13 @@ ReservationService --> Vehicle : processes
 InMemoryReservationRepository ..|> ReservationRepository : implements
 InMemoryVehicleRepository ..|> VehicleRepository : implements
 InMemoryEmployeeRepository ..|> EmployeeRepository : implements
-JdbcRepositories ..|> ReservationRepository : planned
-JdbcRepositories ..|> VehicleRepository : planned
-JdbcRepositories ..|> EmployeeRepository : planned
+JdbcRepositories ..|> ReservationRepository : implements
+JdbcRepositories ..|> VehicleRepository : implements
+JdbcRepositories ..|> EmployeeRepository : implements
 
 note as DependencyInversion
   The service depends on repository interfaces, not on a specific storage
-  technology. Spring currently injects in-memory implementations.
-  The target is to inject JDBC implementations backed by H2 instead.
+  technology. Spring injects JDBC implementations backed by H2.
 end note
 DependencyInversion .. ReservationService
 

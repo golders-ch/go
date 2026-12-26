@@ -1,5 +1,10 @@
 # Projektplan GO
 
+## 2026-12-25 – JDBC
+
+Alle drei JDBC-Repositories sind aktiv. 13 Backend-Tests erfolgreich, einschliesslich Filtern, Aktualisieren und erneutem Öffnen einer temporären H2-Datei. Ein kompletter Anwendungsneustart wurde nicht getestet. Offen bleiben die Statuswechsel und die REST-API.
+
+
 ### 2026-12-21 – Stand der Reservierungsansicht
 
 Fahrzeugliste, Detailkarte und lokale Datumsfelder sind im Frontend vorhanden. TypeScript und Vite-Build waren erfolgreich. ESLint meldet drei Fehler in Vorlagendateien. Die Browserprüfung steht aus. Als Nächstes folgen Zeitraumprüfung und lokale Bestätigung, danach die Backend-Anbindung.
@@ -338,3 +343,24 @@ JdbcVehicleRepository ist mit @Repository registriert. Die In-Memory-Fahrzeugkla
 ### Fortschrittsschätzung 2026-12-22
 
 Mit den bisherigen Gewichten ergibt sich grob 47 % statt der früheren 34 %. H2-Konfiguration und Start sowie das SQL-Schema zählen nun als 2 von 4 H2-Teilzielen (zusätzlich 7,5 Prozentpunkte). Das lokale Reservierungsformular zählt als zweites von 4 Frontend-Teilzielen (zusätzlich 5 Prozentpunkte); Browserprüfung und API-Anbindung stehen noch aus. Die Fahrzeug-JDBC-Implementierung ist registriert und isoliert getestet, die vollständige Umstellung aller Repositories und der Persistenztest über einen Neustart stehen noch aus. Die übrigen Meilensteine bleiben unverändert. Die Zahl ist eine Planungsschätzung.
+
+## Rückwärtsplanung – Stand 2026-12-24
+
+**Internes Fertigstellungsziel: 3. Januar 2027.** Bis dahin soll GO im reduzierten Projektumfang vollständig funktionieren, getestet und dokumentiert sein. **Abgabe: 7. Januar 2027**, vom Lernenden als verbindlicher Termin genannt. Das Jahr 2027 ist aus dem heutigen Datum (24. Dezember 2026) abgeleitet. Die Schulwebsite konnte nicht überprüft werden. Weitere Abgabevorgaben sind daher nicht bestätigt.
+
+Die folgenden Zeitfenster sind Planungsvorschläge. Vom 4. bis 7. Januar bleiben vier Tage Reserve für letzte Kontrolle und Abgabe. Der Plan berücksichtigt keine zusätzlichen Schulvorgaben.
+
+| Zeitraum | Priorität und Ergebnis |
+| --- | --- |
+| 24.–26. Dezember | P1: H2 vervollständigen. JDBC für Mitarbeitende und Reservierungen ergänzen und verdrahten. Zusammen mit dem vorhandenen Fahrzeug-Repository Speichern, Lesen und Persistenz prüfen. Das Schema und der H2-Start sind bereits dokumentiert. |
+| 27.–29. Dezember | P1: Reservierungslogik für Stornierung, Übernahme, Rückgabe und zulässige Fahrzeug- und Reservierungsstatus ergänzen. Abgeschlossene Reservierungen und Doppelbuchungen berücksichtigen. Statusregeln und gleichzeitige Buchungen gezielt testen. Die Datenhaltung muss die gewählte Absicherung unterstützen. |
+| 30.–31. Dezember | P1: REST-Endpunkte für Fahrzeuge und Reservierungen inklusive Statusaktionen ergänzen und testen. Danach Swagger/OpenAPI prüfen und das vorhandene Formular sowie die Fahrzeugansicht mit der API verbinden. |
+| 1.–2. Januar | P1: Stornierung, Übernahme und Rückgabe im Frontend anbinden. Demo-Daten, Fehlerfälle und Browserabläufe prüfen. Maven-Tests, TypeScript, Frontend-Build und Lint ausführen. Zeit für Fehlerbehebung einplanen. Startanleitung und Abgabedokumentation parallel vervollständigen. |
+| 3. Januar | Interner Abschluss. Lokalen Start, Daten nach Neustart und den vollständigen Reservierungsablauf prüfen. Dokumentation und Abgabeumfang kontrollieren. Offene Fehler nach Auswirkung priorisieren und den tatsächlichen Prüfstand festhalten. |
+| 4.–7. Januar | Reserve für letzte Kontrolle, nötige Korrekturen und Abgabe bis 7. Januar. Keine neuen Funktionen einplanen. |
+
+**Bei Zeitdruck:** Kernabläufe, korrekte Buchungsregeln und lokale Persistenz zuerst sichern. Azure, Dataverse, Entra ID und optionale Erweiterungen bleiben ausserhalb des vereinbarten Umfangs. Falls ein Kernschritt länger dauert, den nächsten Abschnitt neu priorisieren und den Test- und Dokumentationspuffer bis zum 3. Januar möglichst erhalten. Die bisherigen Fortschrittswerte bleiben Schätzungen und belegen keinen Abschluss der geplanten Arbeiten.
+
+### 2026-12-25 – JDBC-Reservierungs-Repository
+
+Der Konstruktor erhält nur JdbcTemplate. Fahrzeug und Mitarbeitende sollen über SQL JOIN gelesen werden. Der Mapper bleibt unverändert. Weitere Methoden und Tests stehen aus.

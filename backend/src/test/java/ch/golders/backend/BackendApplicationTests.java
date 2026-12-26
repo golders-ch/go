@@ -9,6 +9,9 @@ import ch.golders.backend.domain.Role;
 import ch.golders.backend.domain.Reservation;
 import ch.golders.backend.domain.Vehicle;
 
+import ch.golders.backend.domain.EmployeeRepository;
+import ch.golders.backend.domain.VehicleRepository;
+
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
@@ -16,11 +19,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Autowired;
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:goIntegration;DB_CLOSE_DELAY=-1")
 class BackendApplicationTests {
 
 	@Autowired
 	ReservationService reservationService;
+
+	@Autowired
+	EmployeeRepository employees;
+
+	@Autowired
+	VehicleRepository vehicles;
 
 	@Autowired
 	ReservationRepository reservationRepository;
@@ -33,6 +42,8 @@ class BackendApplicationTests {
 		Reservation reservation1 = new Reservation("1", "1", startDateTime, startDateTime.plusHours(1),
 				ReservationStatus.PROVISIONAL, vehicle1, employee);
 
+		employees.save(employee);
+		vehicles.save(vehicle1);
 		reservationService.reserve(reservation1);
 		Reservation retrievedReservation = reservationRepository.findById("1");
 		assertEquals(reservation1.getId(), retrievedReservation.getId());

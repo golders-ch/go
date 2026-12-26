@@ -1,5 +1,10 @@
 # Architektur
 
+## 2026-12-25 – JDBC
+
+Spring injiziert die JDBC-Repositories für Fahrzeuge, Mitarbeitende und Reservierungen. JdbcReservationRepository lädt die beiden zugehörigen Objekte über ihre IDs aus den anderen Repositories. Die In-Memory-Klassen bleiben für Tests verfügbar.
+
+
 ## Aktuelle Architektur
 
 Das Projekt besteht aus zwei lokal entwickelten Teilen:

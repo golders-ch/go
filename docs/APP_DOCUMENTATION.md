@@ -1,5 +1,10 @@
 # Anwendungsdokumentation
 
+## 2026-12-25 – JDBC
+
+Die drei Repositories speichern lokal in H2. Backend-Tests verwenden separate Datenbanken. Vor einer Reservierung müssen Fahrzeug und Mitarbeiter vorhanden sein. Die Oberfläche ist noch nicht angebunden.
+
+
 ## Zweck
 
 GO ist ein Lernprojekt für die interne Fahrzeugreservation. Das geplante

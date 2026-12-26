@@ -1,5 +1,10 @@
 # Architektur-Entscheidungsprotokoll
 
+## 2026-12-25 – JDBC
+
+Fahrzeuge und Reservierungen verwenden H2 MERGE mit der ID als Schlüssel. So kann save bestehende Datensätze aktualisieren. Fahrzeug und Mitarbeiter müssen vor der Reservierung gespeichert sein.
+
+
 ## 2026-11-23 – Lokal entwickeln und H2 statt Azure und Dataverse verwenden
 
 **Entscheidung:** Das Projekt wird lokal entwickelt und soll eine H2-Datenbank

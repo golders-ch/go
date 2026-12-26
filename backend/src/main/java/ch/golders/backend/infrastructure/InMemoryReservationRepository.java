@@ -7,9 +7,9 @@ import ch.golders.backend.domain.Vehicle;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.springframework.stereotype.Repository;
 
-@Repository
+
+
 public class InMemoryReservationRepository implements ReservationRepository {
 
     private HashMap<String, Reservation> reservations = new HashMap<>();

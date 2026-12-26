@@ -25,10 +25,10 @@ public class JdbcVehicleRepository implements VehicleRepository {
     public void save(Vehicle vehicle) {
         jdbcTemplate.update(
                 """
-                INSERT INTO vehicle (
+                MERGE INTO vehicle (
                     id, make, model, seats, doors, transmission,
                     licensePlate, payloadCapacity, cargoVolume, fuelType, VehicleStatus
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) KEY (id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 vehicle.getId(),
                 vehicle.getMake(),

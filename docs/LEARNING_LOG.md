@@ -1,5 +1,10 @@
 # Lernjournal
 
+## 2026-12-25 – JDBC
+
+Zum gemeinsamen Durchgehen offen bleiben die Konstruktorinjektion, die Umwandlung der Fremdschlüssel in Objekte und MERGE zum Anlegen und Aktualisieren.
+
+
 ## 2026-12-22 – Repository und Anwendungsschichten
 
 - Die Rollen von Domain, Application und Infrastructure wurden am Reservierungsablauf besprochen. Die Application koordiniert den Ablauf über Repository-Interfaces und fachliche Regeln.
@@ -339,3 +344,7 @@ Die Methoden findById, findAll und delete sowie die Umwandlung eines ResultSet i
 ### Spring-Registrierung des Fahrzeug-Repository
 
 Im Fahrzeug-Repository wurde @Repository ergänzt. Beim nächsten Einstieg kann die Erstellung durch Spring und die Übergabe des JdbcTemplate gemeinsam besprochen werden.
+
+## 2026-12-25 – Konstruktor-Injektion bei Reservierungen
+
+Die zusätzliche VehicleRepository-Injektion wurde entfernt. JdbcTemplate ermöglicht das Lesen von Fahrzeug- und Mitarbeiterdaten über SQL JOIN. Verständnis noch nicht bestätigt.
