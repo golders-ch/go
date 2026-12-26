@@ -348,3 +348,55 @@ Im Fahrzeug-Repository wurde @Repository ergänzt. Beim nächsten Einstieg kann 
 ## 2026-12-25 – Konstruktor-Injektion bei Reservierungen
 
 Die zusätzliche VehicleRepository-Injektion wurde entfernt. JdbcTemplate ermöglicht das Lesen von Fahrzeug- und Mitarbeiterdaten über SQL JOIN. Verständnis noch nicht bestätigt.
+
+## 2026-12-26 – Stornierungsregeln besprochen
+
+Die Statuswerte PROVISIONAL, CONFIRMED, ACTIVE, COMPLETED und CANCELLED wurden im Zusammenhang mit der Stornierung besprochen. Der Lernende schlug vor, nur provisorische und bestätigte Reservierungen stornieren zu lassen. Die Umsetzung im ReservationService und die Tests stehen aus. Das Verständnis der Implementierung ist noch nicht bestätigt.
+
+## 2026-12-26 – Stornierung im Objekt umgesetzt und gelesen
+
+Der gespeicherte Code prüft CANCELLED, ACTIVE und COMPLETED in Reservation.cancel und setzt danach den Status. Der Service ruft cancel auf und speichert anschließend. Der Umgang mit einem fehlenden Status ist noch offen. Tests wurden bei dieser Durchsicht nicht ausgeführt; Verständnis der Implementierung noch nicht bestätigt.
+
+## 2026-12-26 – Pflichtwerte im Reservation-Konstruktor
+
+Der gespeicherte Konstruktor weist fehlenden Status, fehlendes Fahrzeug und fehlenden Mitarbeiter mit IllegalArgumentException zurück. Die Prüfungen wurden im Code durchgesehen. Null-Werte für Start und Ende werden vor der Zeitprüfung noch nicht gesondert geprüft. Tests wurden bei dieser Durchsicht nicht ausgeführt; das Verständnis ist noch nicht bestätigt.
+
+## 2026-12-26 – Reihenfolge der Konstruktorprüfungen
+
+ID, Nummer und Zeitwerte haben nun Prüfungen. Der Zeitvergleich steht noch vor den Null-Prüfungen und kann deshalb bei fehlenden Zeitwerten eine NullPointerException auslösen. Als nächstes die Null-Prüfungen vorziehen. isEmpty akzeptiert weiterhin reine Leerzeichen. Tests nicht ausgeführt.
+
+## 2026-12-26 – Reihenfolge erneut geprüft
+
+Die ID wird jetzt mit isBlank geprüft. Die Startzeit wird vor dem Vergleich geprüft, die Endzeit noch danach. Nächster Schritt ist, den Zeitvergleich hinter beide Null-Prüfungen zu verschieben. Die Nummer nutzt weiterhin isEmpty. Tests nicht ausgeführt.
+
+## 2026-12-26 – Konstruktorprüfungen korrigiert
+
+Im gespeicherten Code werden ID und Reservierungsnummer auf null und Leerraum geprüft. Beide Zeitwerte werden vor ihrem Vergleich auf null geprüft. Die Reihenfolge wurde im Code kontrolliert. Tests wurden nicht ausgeführt; das Verständnis wurde nicht gesondert geprüft.
+
+## 2026-12-26 – Erster Reservation-Konstruktor-Test
+
+Der gespeicherte Test erzeugt Fahrzeug, Mitarbeiter und eine gültige Reservierung und prüft sie mit assertNotNull. Die Testklasse liegt noch im Infrastruktur-Paket. Als nächstes die Zuordnung zum Domain-Testpaket besprechen. Testlauf und Verständnisbestätigung stehen aus.
+
+## 2026-12-26 – ReservationTest im Domain-Paket
+
+Der gespeicherte Test liegt nun im Domain-Testpaket. Package und Ordner stimmen überein. Die Domänenklassen sind ohne zusätzliche Imports erreichbar. Testlauf und Verständnisbestätigung stehen aus.
+
+## 2026-12-26 – Test für leere Reservierungs-ID
+
+Der gespeicherte Domain-Test erstellt gültige Fahrzeug- und Mitarbeiterdaten und erwartet beim Konstruktoraufruf mit leerer ID eine IllegalArgumentException über assertThrows. Der Fall wurde im Code geprüft. Ein Testlauf und eine Bestätigung des Verständnisses stehen aus.
+
+## 2026-12-26 – Gemeinsames Test-Setup geprüft
+
+ReservationTest erzeugt Fahrzeug und Mitarbeiter in einer BeforeEach-Methode. Der Test für eine leere ID erwartet weiterhin eine IllegalArgumentException über assertThrows. Im Code durchgesehen; kein Testlauf durchgeführt.
+
+## 2026-12-26 – ID-Testfälle durchgesehen
+
+Leere und blanke Reservierungs-IDs werden passend getestet. Zwei weitere Tests wiederholen dieselben Eingaben trotz anderer Namen. Die Tests zu Fahrzeug- und Mitarbeiter-IDs erwarten derzeit Ausnahmen, die die gelesenen Konstruktoren nicht auslösen. Als nächstes die Validierung in Vehicle und Employee sowie getrennte Tests dafür besprechen. Keine Tests ausgeführt.
+
+## 2026-12-26 – ReservationTest vervollständigt
+
+Die Testklasse enthält gültige Konstruktion, einzelne ungültige Pflichtwerte und Zeiträume sowie erlaubte und abgelehnte Stornierungen. Maven führte 19 Tests erfolgreich aus. Fahrzeug- und Mitarbeiter-ID-Validierung gehören in eigene Klassen und sind hier nicht geprüft. Die gemeinsame Durchsicht steht aus; Verständnis der neuen Tests ist noch nicht bestätigt.
+
+## 2026-12-26 – Service-Stornierungstest geprüft
+
+Der neue Test speichert eine provisorische Reservierung, ruft den Service zum Stornieren auf und prüft den gefundenen Status. Alle acht Service-Tests liefen erfolgreich. Da das In-Memory-Repository dieselbe Objektinstanz hält, beweist die Statusprüfung allein keinen erneuten save-Aufruf. Ein gezielter Aufruf- oder Persistenztest bleibt sinnvoll. Verständnis noch nicht gesondert bestätigt.

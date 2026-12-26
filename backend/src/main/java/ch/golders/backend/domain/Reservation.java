@@ -14,8 +14,36 @@ public class Reservation {
     public Reservation(String id, String reservationNumber, LocalDateTime startDateTime, LocalDateTime endDateTime,
             ReservationStatus status, Vehicle vehicle, Employee employee) {
 
+        if (reservationNumber == null || reservationNumber.isBlank()) {
+            throw new IllegalArgumentException("Reservation number cannot be null or blank.");
+        }
+
+        if (endDateTime == null) {
+            throw new IllegalArgumentException("End date and time cannot be null.");
+        }
+
+        if (startDateTime == null) {
+            throw new IllegalArgumentException("Start date and time cannot be null.");
+        }
+
         if (startDateTime.isAfter(endDateTime) || startDateTime.isEqual(endDateTime)) {
             throw new IllegalArgumentException("The start date and time must be before the end date and time.");
+        }
+
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Reservation ID cannot be null or blank.");
+        }
+
+        if (status == null) {
+            throw new IllegalArgumentException("Reservation status cannot be null.");
+        }
+
+        if (vehicle == null) {
+            throw new IllegalArgumentException("Vehicle cannot be null.");
+        }
+
+        if (employee == null) {
+            throw new IllegalArgumentException("Employee cannot be null.");
         }
 
         this.id = id;
@@ -53,5 +81,16 @@ public class Reservation {
 
     public Employee getEmployee() {
         return employee;
+    }
+
+    public void cancel() {
+        if (this.status == ReservationStatus.CANCELLED) {
+            throw new IllegalStateException("Reservation is already cancelled.");
+        } else if (this.status == ReservationStatus.ACTIVE) {
+            throw new IllegalStateException("Reservation cannot be cancelled in the ACTIVE status.");
+        } else if (this.status == ReservationStatus.COMPLETED) {
+            throw new IllegalStateException("Reservation cannot be cancelled in the COMPLETED status.");
+        }
+        this.status = ReservationStatus.CANCELLED;
     }
 }

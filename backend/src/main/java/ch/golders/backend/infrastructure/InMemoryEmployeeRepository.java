@@ -3,7 +3,6 @@ package ch.golders.backend.infrastructure;
 import ch.golders.backend.domain.Employee;
 import ch.golders.backend.domain.EmployeeRepository;
 import java.util.HashMap;
-import org.springframework.stereotype.Repository;
 
 public class InMemoryEmployeeRepository implements EmployeeRepository {
     private HashMap<String, Employee> employeesByEntraId = new HashMap<>();

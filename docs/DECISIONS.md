@@ -186,3 +186,9 @@ Standort in der Schweiz).
 identisch; der zusätzliche Aufwand beschränkt sich auf die Frontend-Eingabe und
 Tests. Der fachliche Nutzen rechtfertigt die Änderung. `LocalDateTime` bildet
 einen Zeitraum als lokale Uhrzeit ohne Komplexität durch Zeitzonen korrekt ab.
+
+## 2026-12-26 – Stornierung nach Reservierungsstatus
+
+**Entscheidung:** PROVISIONAL und CONFIRMED dürfen storniert werden. ACTIVE und COMPLETED dürfen nicht storniert werden. CANCELLED ist bereits storniert; der Umgang mit wiederholtem Aufruf bleibt offen.
+
+**Begründung:** Nach der Fahrzeugübernahme soll die Rückgabe den weiteren Ablauf bestimmen.

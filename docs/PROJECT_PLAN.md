@@ -364,3 +364,26 @@ Die folgenden Zeitfenster sind Planungsvorschläge. Vom 4. bis 7. Januar bleiben
 ### 2026-12-25 – JDBC-Reservierungs-Repository
 
 Der Konstruktor erhält nur JdbcTemplate. Fahrzeug und Mitarbeitende sollen über SQL JOIN gelesen werden. Der Mapper bleibt unverändert. Weitere Methoden und Tests stehen aus.
+
+### 2026-12-26 – Reservation-Domänentests ergänzt
+
+ReservationTest deckt Konstruktorvalidierung und Statuswechsel bei der Stornierung ab. 19 Tests erfolgreich ausgeführt. Die gemeinsame Durchsicht und Tests für Service-Speicherung sowie Fahrzeug- und Mitarbeiter-ID-Validierung bleiben offen.
+
+### 2026-12-26 – Gesamter Backend-Testlauf
+
+Maven test: 32 Tests in 6 Testklassen erfolgreich, keine Fehler oder übersprungenen Tests.
+
+### 2026-12-26 – Restplan für heute nach der Pause
+
+**Zeitbudget:** etwa 90 Minuten konzentrierte Arbeit. Ziel ist ein erster abgeschlossener Übernahme-Ablauf mit Tests. Rund 60 % Gesamtfortschritt sind eine grobe Orientierung und werden nach der Umsetzung neu eingeschätzt.
+
+| Zeit | Schritt |
+| --- | --- |
+| 15 Min. | Stornierung im Service abrunden: Ablehnung für aktive, abgeschlossene und bereits stornierte Reservierungen prüfen. |
+| 10 Min. | Übernahmeregeln gemeinsam festlegen: Nur bestätigte Reservierungen und verfügbare Fahrzeuge zulassen. |
+| 20 Min. | Passende Statusmethoden in Reservation und Vehicle gemeinsam erarbeiten. Bestätigt wird aktiv, verfügbar wird vermietet. |
+| 25 Min. | Übernahme im ReservationService ergänzen. Beide Zustände vor Änderungen prüfen und beide Änderungen möglichst gemeinsam in einer Datenbanktransaktion speichern. |
+| 15 Min. | Erfolgsfall und Ablehnungen testen, insbesondere keine Teiländerung bei einem Konflikt. Backend-Tests ausführen. |
+| 5 Min. | Projektplan und Lernprotokoll nach dem tatsächlich geprüften Stand aktualisieren. |
+
+**Vorgehen:** Code in kleinen Schritten zeigen und gemeinsam erarbeiten. Falls der Block länger dauert, die Übernahme sauber abschließen und die verbleibenden Tests terminieren. Rückgabe, REST-API, Frontend-Anbindung und Swagger bleiben für spätere Arbeitseinheiten. Mockito-Spies sind vorerst nicht vorgesehen.

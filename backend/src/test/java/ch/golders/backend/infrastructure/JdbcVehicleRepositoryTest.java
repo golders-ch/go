@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -36,7 +37,8 @@ class JdbcVehicleRepositoryTest {
     }
 
     @Test
-    void savesAndReadsTheVehicleIncludingItsStatus() {
+    @DisplayName("Test saving and reading a Reservation including its status")
+    void savesAndReadsAReservationIncludingItsStatus() {
         var vehicle = new Vehicle("v1", "Toyota", "Corolla", 5, 4, "Automatic",
                 "ZH-123", 450.5, 280.5, FuelType.PETROL, VehicleStatus.MAINTENANCE);
         repository.save(vehicle);

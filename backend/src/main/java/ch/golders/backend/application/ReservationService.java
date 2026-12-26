@@ -43,4 +43,9 @@ public class ReservationService {
         reservationRepository.save(newReservation);
     }
 
+    public void cancel(Reservation reservation) {
+        reservation.cancel();
+        reservationRepository.save(reservation);
+    }
+
 }
