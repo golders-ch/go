@@ -267,4 +267,59 @@ public class ReservationTest {
         });
         assertEquals(ReservationStatus.CANCELLED, reservation.getStatus());
     }
+
+    @Test
+    @DisplayName("Test completing an active reservation")
+    public void testCompleteActive() {
+
+        Reservation reservation = createReservation(ReservationStatus.ACTIVE);
+
+        reservation.complete();
+
+        assertEquals(ReservationStatus.COMPLETED, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting completion of a provisional reservation")
+    public void testCannotCompleteProvisional() {
+        Reservation reservation = createReservation(ReservationStatus.PROVISIONAL);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.complete();
+        });
+        assertEquals(ReservationStatus.PROVISIONAL, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting completion of a confirmed reservation")
+    public void testCannotCompleteConfirmed() {
+        Reservation reservation = createReservation(ReservationStatus.CONFIRMED);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.complete();
+        });
+        assertEquals(ReservationStatus.CONFIRMED, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting completion of a cancelled reservation")
+    public void testCannotCompleteCancelled() {
+        Reservation reservation = createReservation(ReservationStatus.CANCELLED);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.complete();
+        });
+        assertEquals(ReservationStatus.CANCELLED, reservation.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test rejecting completion of a completed reservation")
+    public void testCannotCompleteCompleted() {
+        Reservation reservation = createReservation(ReservationStatus.COMPLETED);
+
+        assertThrows(IllegalStateException.class, () -> {
+            reservation.complete();
+        });
+        assertEquals(ReservationStatus.COMPLETED, reservation.getStatus());
+    }
 }

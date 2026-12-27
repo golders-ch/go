@@ -29,4 +29,19 @@ public class VehicleTest {
         assertThrows(IllegalStateException.class, () -> vehicle0.rent());
         assertEquals(VehicleStatus.RENTED, vehicle0.getStatus());
     }
+
+    @DisplayName("Test returning a rented vehicle")
+    @Test
+    public void testReturnVehicle() {
+        vehicle0.rent();
+        vehicle0.returnVehicle();
+        assertEquals(VehicleStatus.AVAILABLE, vehicle0.getStatus());
+    }
+
+    @DisplayName("Test returning a vehicle that is not rented")
+    @Test
+    public void testReturnVehicleNotRented() {
+        assertThrows(IllegalStateException.class, () -> vehicle0.returnVehicle());
+        assertEquals(VehicleStatus.AVAILABLE, vehicle0.getStatus());
+    }
 }

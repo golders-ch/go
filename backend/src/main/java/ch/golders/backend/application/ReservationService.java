@@ -73,4 +73,18 @@ public class ReservationService {
         vehicleRepository.save(reservation.getVehicle());
     }
 
+    @Transactional
+    public void complete(Reservation reservation) {
+        if (reservation.getStatus() != ReservationStatus.ACTIVE) {
+            throw new IllegalStateException("Reservation is not active.");
+        }
+        if (reservation.getVehicle().getStatus() != VehicleStatus.RENTED) {
+            throw new IllegalStateException("Vehicle is not currently rented.");
+        }
+        reservation.complete();
+        reservation.getVehicle().returnVehicle();
+        reservationRepository.save(reservation);
+        vehicleRepository.save(reservation.getVehicle());
+    }
+
 }

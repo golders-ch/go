@@ -16,6 +16,7 @@ import ch.golders.backend.infrastructure.InMemoryReservationRepository;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import ch.golders.backend.domain.VehicleRepository;
 import ch.golders.backend.infrastructure.InMemoryVehicleRepository;
+import ch.golders.backend.domain.VehicleStatus;
 
 public class ReservationServiceTest {
 
@@ -221,6 +222,50 @@ public class ReservationServiceTest {
         reservationService.activate(reservation9);
         Reservation savedReservation = reservationRepository.findById("9");
         assertEquals(ReservationStatus.ACTIVE, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting activation of a Cancelled reservation")
+    @Test
+    void testCannotActivateCancelled() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation11);
+        assertThrows(IllegalStateException.class, () -> reservationService.activate(reservation11));
+        Reservation savedReservation = reservationRepository.findById("11");
+        assertEquals(ReservationStatus.CANCELLED, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting activation of an Active reservation")
+    @Test
+    void testCannotActivateActive() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation8);
+        assertThrows(IllegalStateException.class, () -> reservationService.activate(reservation8));
+        Reservation savedReservation = reservationRepository.findById("8");
+        assertEquals(ReservationStatus.ACTIVE, savedReservation.getStatus());
+    }
+
+    @DisplayName("Rejecting completion of a non-Active reservation / Rejecting completion of a reservation with a vehicle not rented")
+    @Test
+    void testCannotCompleteNonActive() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation9);
+        assertThrows(IllegalStateException.class, () -> reservationService.complete(reservation9));
+        Reservation savedReservation = reservationRepository.findById("9");
+        assertEquals(ReservationStatus.CONFIRMED, savedReservation.getStatus());
+    }
+
+    @DisplayName("Successfully completing an Active reservation with a rented vehicle")
+    @Test
+    void testCompleteActiveReservation() {
+        ReservationService reservationService = new ReservationService(reservationRepository, vehicleRepository);
+        reservationRepository.save(reservation6);
+        reservationService.confirm(reservation6);
+        reservationService.activate(reservation6);
+        reservationService.complete(reservation6);
+        Reservation savedReservation = reservationRepository.findById("6");
+        assertEquals(ReservationStatus.COMPLETED, savedReservation.getStatus());
+        Vehicle savedVehicle = vehicleRepository.findById("1");
+        assertEquals(VehicleStatus.AVAILABLE, savedVehicle.getStatus());
     }
 
 }

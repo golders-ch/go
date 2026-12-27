@@ -4,7 +4,12 @@ import java.util.List;
 
 public interface VehicleRepository {
     void save(Vehicle vehicle);
+
     Vehicle findById(String id);
+
     List<Vehicle> findAll();
-    void delete(Vehicle vehicle);
+
+    boolean update(Vehicle vehicle);
+
+    void delete(String id);
 }

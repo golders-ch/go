@@ -11,7 +11,7 @@ interface Vehicle {
   payloadCapacity: number;
   cargoVolume: number;
   fuelType: "PETROL" | "DIESEL" | "ELECTRIC" | "HYBRID";
-  status: "AVAILABLE" | "RENTED" | "MAINTENANCE";
+  status: "AVAILABLE" | "RENTED";
 }
 
 const vehicles: Vehicle[] = [

@@ -72,7 +72,6 @@ package "Domain" #E8F5E9 {
   enum VehicleStatus {
     AVAILABLE
     RENTED
-    MAINTENANCE
   }
   interface ReservationRepository {
     + save(reservation): void

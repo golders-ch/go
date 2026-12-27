@@ -37,10 +37,10 @@ class JdbcVehicleRepositoryTest {
     }
 
     @Test
-    @DisplayName("Test saving and reading a Reservation including its status")
-    void savesAndReadsAReservationIncludingItsStatus() {
+    @DisplayName("Test saving and reading a Vehicle including its status")
+    void savesAndReadsAVehicleIncludingItsStatus() {
         var vehicle = new Vehicle("v1", "Toyota", "Corolla", 5, 4, "Automatic",
-                "ZH-123", 450.5, 280.5, FuelType.PETROL, VehicleStatus.MAINTENANCE);
+                "ZH-123", 450.5, 280.5, FuelType.PETROL, VehicleStatus.RENTED);
         repository.save(vehicle);
 
         var loaded = repository.findById("v1");
@@ -50,10 +50,10 @@ class JdbcVehicleRepositoryTest {
         assertEquals(450.5, loaded.getPayloadCapacity());
         assertEquals(280.5, loaded.getCargoVolume());
         assertEquals(FuelType.PETROL, loaded.getFuelType());
-        assertEquals(VehicleStatus.MAINTENANCE, loaded.getStatus());
+        assertEquals(VehicleStatus.RENTED, loaded.getStatus());
         assertEquals(1, repository.findAll().size());
 
-        repository.delete(loaded);
+        repository.delete(loaded.getId());
         assertNull(repository.findById("v1"));
         assertTrue(repository.findAll().isEmpty());
     }

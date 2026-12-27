@@ -428,3 +428,7 @@ Der neue Test erstellt eine bestätigte Reservierung, ruft activate direkt auf u
 ### Aktivierungstests geprüft
 
 ReservationTest prüft den erfolgreichen Wechsel von CONFIRMED nach ACTIVE sowie die Ablehnung von PROVISIONAL, ACTIVE, COMPLETED und CANCELLED bei unverändertem Status. Alle 24 Domain-Tests liefen erfolgreich. Die Übernahme des Fahrzeugs im Service bleibt separat zu ergänzen.
+
+### 2026-12-27 – Frontend-Prüfung und Anforderungen
+
+Der Fahrzeugtyp wurde an die Backend-Statuswerte angepasst. Die Unterschiede zwischen Lint, Build und Unit-Tests wurden besprochen. ESLint läuft im Frontend ohne Meldungen. Die Projektfolie fordert Unit-Tests für die Logik und bewertet sie mit 15 %. Ein Frontend-Testframework ist dort nicht ausdrücklich verlangt. Verständnis wurde noch nicht gesondert überprüft.

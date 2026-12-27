@@ -111,4 +111,12 @@ public class Reservation {
             throw new IllegalStateException("Reservation cannot be activated in the current status.");
         }
     }
+
+    public void complete() {
+        if (this.status == ReservationStatus.ACTIVE) {
+            this.status = ReservationStatus.COMPLETED;
+        } else {
+            throw new IllegalStateException("Reservation cannot be completed in the current status.");
+        }
+    }
 }

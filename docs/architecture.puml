@@ -11,7 +11,7 @@ class Vehicle {
     - licensePlate: String (final)
     - payloadCapacity: double (final)
     - cargoVolume: double (final)
-    - status: enum { AVAILABLE, RENTED, MAINTENANCE }
+    - status: enum { AVAILABLE, RENTED }
 }
 
 class Employee {

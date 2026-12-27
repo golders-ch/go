@@ -1,4 +1,5 @@
 package ch.golders.backend.infrastructure;
+
 import ch.golders.backend.domain.Vehicle;
 import ch.golders.backend.domain.VehicleRepository;
 import java.util.List;
@@ -24,7 +25,22 @@ public class InMemoryVehicleRepository implements VehicleRepository {
     }
 
     @Override
-    public void delete(Vehicle vehicle) {
-        vehicles.remove(vehicle.getId());
+    public boolean update(Vehicle vehicle) {
+        Vehicle existing = vehicles.get(vehicle.getId());
+        if (existing == null) {
+            return false;
+        }
+
+        vehicles.put(vehicle.getId(), new Vehicle(
+                vehicle.getId(), vehicle.getMake(), vehicle.getModel(),
+                vehicle.getSeats(), vehicle.getDoors(), vehicle.getTransmission(),
+                vehicle.getLicensePlate(), vehicle.getPayloadCapacity(),
+                vehicle.getCargoVolume(), vehicle.getFuelType(), existing.getStatus()));
+        return true;
+    }
+
+    @Override
+    public void delete(String id) {
+        vehicles.remove(id);
     }
 }

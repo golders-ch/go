@@ -82,3 +82,7 @@ React-/TypeScript-Oberfläche
 - API, Swagger, Datenbankschema, JDBC-Repositories und H2 fehlen.
 - Das Frontend verwendet lokale Beispieldaten und kommuniziert nicht mit dem
   Backend.
+
+## 2026-12-27 – Ergänzung zum Ist-Stand
+
+Die älteren Angaben zu ausschliesslich In-Memory-Repositories sind überholt. Spring verwendet JDBC-Repositories mit H2-Dateikonfiguration. Die In-Memory-Implementierungen stehen für Tests zur Verfügung. Der Service unterstützt Stornierung, Bestätigung und Übernahme. Die Rückgabe ist im Domänenmodell vorbereitet und im Service noch offen. Der Fahrzeugstatus umfasst AVAILABLE und RENTED. Die Frontend-Anbindung und REST-API bleiben offen.

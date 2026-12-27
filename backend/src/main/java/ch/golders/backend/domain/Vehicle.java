@@ -86,4 +86,11 @@ public class Vehicle {
         this.status = VehicleStatus.RENTED;
     }
 
+    public void returnVehicle() {
+        if (this.status != VehicleStatus.RENTED) {
+            throw new IllegalStateException("Vehicle cannot be returned in the current status.");
+        }
+        this.status = VehicleStatus.AVAILABLE;
+    }
+
 }

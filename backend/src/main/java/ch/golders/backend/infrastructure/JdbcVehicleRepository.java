@@ -25,11 +25,11 @@ public class JdbcVehicleRepository implements VehicleRepository {
     public void save(Vehicle vehicle) {
         jdbcTemplate.update(
                 """
-                MERGE INTO vehicle (
-                    id, make, model, seats, doors, transmission,
-                    licensePlate, payloadCapacity, cargoVolume, fuelType, VehicleStatus
-                ) KEY (id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
+                        MERGE INTO vehicle (
+                            id, make, model, seats, doors, transmission,
+                            licensePlate, payloadCapacity, cargoVolume, fuelType, VehicleStatus
+                        ) KEY (id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
                 vehicle.getId(),
                 vehicle.getMake(),
                 vehicle.getModel(),
@@ -56,8 +56,24 @@ public class JdbcVehicleRepository implements VehicleRepository {
     }
 
     @Override
-    public void delete(Vehicle vehicle) {
-        jdbcTemplate.update("DELETE FROM vehicle WHERE id = ?", vehicle.getId());
+    public boolean update(Vehicle vehicle) {
+        int updated = jdbcTemplate.update(
+                """
+                UPDATE vehicle SET make = ?, model = ?, seats = ?, doors = ?,
+                    transmission = ?, licensePlate = ?, payloadCapacity = ?,
+                    cargoVolume = ?, fuelType = ?
+                WHERE id = ?
+                """,
+                vehicle.getMake(), vehicle.getModel(), vehicle.getSeats(),
+                vehicle.getDoors(), vehicle.getTransmission(), vehicle.getLicensePlate(),
+                vehicle.getPayloadCapacity(), vehicle.getCargoVolume(),
+                vehicle.getFuelType().name(), vehicle.getId());
+        return updated > 0;
+    }
+
+    @Override
+    public void delete(String id) {
+        jdbcTemplate.update("DELETE FROM vehicle WHERE id = ?", id);
     }
 
     private Vehicle mapVehicle(ResultSet row, int rowNumber) throws SQLException {

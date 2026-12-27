@@ -387,3 +387,72 @@ Maven test: 32 Tests in 6 Testklassen erfolgreich, keine Fehler oder übersprung
 | 5 Min. | Projektplan und Lernprotokoll nach dem tatsächlich geprüften Stand aktualisieren. |
 
 **Vorgehen:** Code in kleinen Schritten zeigen und gemeinsam erarbeiten. Falls der Block länger dauert, die Übernahme sauber abschließen und die verbleibenden Tests terminieren. Rückgabe, REST-API, Frontend-Anbindung und Swagger bleiben für spätere Arbeitseinheiten. Mockito-Spies sind vorerst nicht vorgesehen.
+
+## Tagesplan 2026-12-27 – Rückgabe und Statuswechsel
+
+**Zeitbudget:** 210 Minuten geplante Arbeit und 30 Minuten Puffer für Rückfragen oder Fehlerbehebung, insgesamt etwa 4 Stunden. Ziel sind ungefähr zehn zusätzliche Prozentpunkte am Gesamtprojekt, sofern die Teilziele umgesetzt und überprüft werden. Die Einträge vom 26. Dezember bleiben als Historie erhalten.
+
+**Ausgangspunkt:** Stornierung, Bestätigung und Übernahme sind im Service vorhanden. Ein erster Übernahmetest prüft den Reservierungsstatus. Die Prüfung des Fahrzeugstatus und der Ablehnungsfälle steht noch aus. Rückgabe und Abschluss fehlen im Code. Alle drei JDBC-Repositories sind als Spring-Repositories registriert; ein Neustart der gesamten Anwendung wurde noch nicht überprüft. Der bisher dokumentierte Testlauf mit 32 Tests stammt vom 26. Dezember.
+
+**Zielbild:** `go-2` dient als vereinfachte lokale Referenz mit Spring Boot, H2 und React. REST-API und Frontend-Anbindung bleiben nächste Arbeitsschritte.
+
+| Zeit / Priorität | Arbeit und erwartetes Ergebnis | Abschlusskriterium |
+| --- | --- | --- |
+| 20 Min. / P1 | Übernahme gemeinsam durchgehen. Zulässige Zustände und Reihenfolge der Prüfungen erklären. | Lernender kann CONFIRMED → ACTIVE und AVAILABLE → RENTED anhand des Codes nachvollziehen. |
+| 45 Min. / P1 | Rückgabe in kleinen Schritten erarbeiten. Nur aktive Reservierungen und vermietete Fahrzeuge zulassen. Reservierung auf COMPLETED und Fahrzeug auf AVAILABLE setzen; beide Änderungen gemeinsam speichern. | Gültige Rückgabe ändert beide Zustände. Ungültige Zustände werden vor Änderungen abgelehnt. Speicherung möglichst in einer Transaktion absichern. |
+| 45 Min. / P1 | Übernahme absichern. Erfolg und Ablehnung bei falschem Reservierungs- oder Fahrzeugstatus gemeinsam testen. Gespeicherten Fahrzeugstatus mitprüfen. | Beide Zustände sind im Erfolgsfall geprüft. Bei Ablehnung bleiben sie unverändert. Transaktionsgrenzen und mögliche Teiländerungen bei Speicherfehlern prüfen. |
+| 40 Min. / P1 | Rückgabe- und Statustests ergänzen. Abgeschlossene Reservierungen bei Überschneidungen fachlich einordnen und Verhalten prüfen. Maven-Tests ausführen. | Erfolg, unzulässige Rückgabe und unveränderte Zustände bei Ablehnung sind getestet. Behandlung abgeschlossener Reservierungen ist festgelegt und getestet oder als offen vermerkt. Testergebnis tatsächlich festhalten. |
+| 35 Min. / P2 | Wenn die Kernschritte abgeschlossen sind, Anwendung mit lokaler H2-Datei starten, Testdaten speichern, beenden und erneut starten. Daten und Status wieder auslesen. | Fahrzeuge, Mitarbeitende und Reservierungen sind nach Neustart mit erwarteten Werten lesbar. Bei Zeitmangel Prüfung ausdrücklich offen lassen. Keine vorhandenen Daten löschen. |
+| 25 Min. / P1 | Ergebnisse im Plan und bei Bedarf im Lernprotokoll sowie in der relevanten Dokumentation festhalten. Fortschritt neu berechnen und nächste Schritte priorisieren. | Nur überprüfte Teilziele zählen. Offene Fehler und nächste Schritte sind datiert dokumentiert. |
+
+**Fortschrittsschätzung:** Mit den vorhandenen Gewichten liegt der Ausgangspunkt grob bei 50–55 %. Bei 2/4 H2-Teilzielen zusätzlich zur JDBC-Verdrahtung (3/4), 2/4 Frontend-Teilzielen und 1–2/5 Geschäftslogik-Teilzielen ergibt die Rechnung 25 + 4–8 + 11,25 + 10 = 50,25–54,25 %. Die höhere Zahl setzt die vollständige Prüfung des zweiten Geschäftslogik-Teilziels voraus. Die JDBC-Verdrahtung ist im Code sichtbar, die vollständige Prüfung bleibt zu bestätigen.
+
+Zehn weitere Prozentpunkte sind anspruchsvoll. Ein zusätzlich abgeschlossenes Geschäftslogik-Teilziel bringt 4 Punkte, ein weiteres ebenfalls 4. Der vollständige Neustart- und Service-Test kann das letzte H2-Teilziel mit 3,75 Punkten abschliessen. Zusammen wären das bis zu 11,75 zusätzliche Punkte, sofern diese Teilziele am Ausgangspunkt noch nicht gezählt wurden. Übernahme und Rückgabe gehören gemeinsam zu einem Teilziel. Gleichzeitige Buchungen bleiben separat offen, solange ihre Absicherung nicht überprüft ist. Keine Punkte für angefangene Arbeiten vergeben.
+
+**Bei Zeitdruck:** Rückgabe und Zustandsprüfungen zuerst abschliessen, danach Tests. Neustartprüfung bei Bedarf verschieben und als offen dokumentieren. Code und Tests in kleinen Schritten gemeinsam erarbeiten und Änderungen erklären.
+
+## 2026-12-27 – Prüfung des aktuellen Stands
+
+- Backend in einer separaten Projektkopie mit Maven (offline, Mockito als Java-Agent) geprüft. 54 Tests erfolgreich, 0 Fehler, 0 übersprungen.
+- Frontend in der Kopie mit npm run build (inklusive TypeScript) erfolgreich geprüft. npm run lint meldet drei Fehler der Regel react-refresh/only-export-components in badge.tsx, button.tsx und theme-provider.tsx.
+- VehicleStatus enthält AVAILABLE und RENTED. Beide Verweise im JDBC-Test sind angepasst. Der Frontend-Typ enthält noch MAINTENANCE und sollte gemeinsam geprüft werden.
+- complete und returnVehicle sind im Domänenmodell vorhanden und getestet. Die Rückgabe im Service, die Behandlung abgeschlossener Reservierungen bei Überschneidungen sowie die Prüfung der dauerhaften Speicherung nach Neustart bleiben offen.
+- Keine Anwendungscode- oder Teständerungen bei dieser Prüfung. Kein neuer Gesamtfortschrittswert allein aus den Tests abgeleitet.
+
+### 2026-12-27 – Tagesziele nach Zwischenstand
+
+- Backend in separater Kopie geprüft. 58 Tests erfolgreich, keine Fehler oder übersprungenen Tests.
+- Rückgabe ist im Service mit Statusprüfung und Transaktion implementiert. Erfolgsfall und Ablehnung einer nicht aktiven Reservierung sind im Service-Test vorhanden. Die Ablehnung eines nicht vermieteten Fahrzeugs und die Prüfung beider Zustände bei Übernahme bleiben zu ergänzen.
+- Frontend-Fahrzeugtyp an Backend angepasst. ESLint im gesamten Frontend zuletzt erfolgreich. Der frühere Build war erfolgreich, nach den letzten Änderungen wurde er noch nicht erneut ausgeführt.
+- Die Aufgabenfolie verlangt Unit-Tests für die Logik. Diese zählen 15 % der Bewertung. Ein separates Frontend-Testframework ist auf der Folie nicht vorgeschrieben.
+
+**Nächste Schritte für heute, vorgeschlagene Reihenfolge**
+
+1. Einen Service-Test für die Rückgabe mit aktivem Reservierungsstatus und verfügbarem Fahrzeug ergänzen. Ausnahme und unveränderte Zustände prüfen.
+2. Übernahme mit vermietetem Fahrzeug sowie erfolgreicher Übernahme auf beide Zustände prüfen. Backend-Tests erneut ausführen.
+3. Umgang mit abgeschlossenen Reservierungen bei Überschneidungen fachlich entscheiden und testen.
+4. H2-Dateipersistenz nach Neustart prüfen, sofern Zeit bleibt. Anschliessend REST-API und Frontend-Anbindung priorisieren.
+5. Frontend-Build erneut prüfen und Ergebnisse dokumentieren. Keine zusätzlichen Fortschrittspunkte ohne Prüfung vergeben.
+
+### 2026-12-27 – H2-Prüfung wiederholt
+
+JdbcReservationRepositoryTest und BackendApplicationTests in separater Kopie erneut ausgeführt. 4 Tests erfolgreich. Der JDBC-Test öffnet die temporäre H2-Datei erneut und prüft gespeicherte Werte. Der Spring-Kontexttest nutzt eine In-Memory-Datenbank. Ein vollständiger Neustart der Anwendung mit derselben H2-Datei bleibt offen.
+
+
+### 2026-12-27 – Tagesziel REST-API
+
+**Ziel:** Fahrzeug- und Reservierungs-API inklusive Statusaktionen sowie Swagger/OpenAPI umsetzen und prüfen. Der bisherige Stand enthält Spring Web MVC und die Geschäftslogik, aber noch keine Controller.
+
+1. Fahrzeugliste als GET-Endpunkt bereitstellen. Antwortformat prüfen und mit einem API-Test absichern.
+2. Reservierungen erstellen und lesen sowie Stornierung, Übernahme und Rückgabe über Endpunkte anbieten. Vorhandenen Service verwenden, Eingaben und wichtige Fehlerantworten prüfen.
+3. Swagger/OpenAPI ergänzen und die Endpunkte dokumentieren. API-Tests und Maven-Gesamttest ausführen, Dokumentation aktualisieren.
+
+Die Referenz `go-2` dient als Orientierung. Code und Tests in kleinen Schritten gemeinsam erarbeiten. Bei Zeitdruck offene Punkte festhalten. Die 15 Prozentpunkte für die REST-API zählen erst nach Abschluss und Prüfung aller drei Teilziele.
+
+### 2026-12-27 – Fahrzeugdaten aktualisieren
+
+Das VehicleRepository hat eine zusätzliche Update-Methode. JDBC aktualisiert nur Fahrzeugdetails und lässt den Status unverändert. Die In-Memory-Implementierung erhält den bisherigen Status ebenfalls. Der Controller verwendet vorerst weiterhin save. Die Umstellung auf update und gezielte Tests für Statuserhalt und unbekannte IDs bleiben offen. In einer separaten Kopie liefen 58 bestehende Backend-Tests erfolgreich.
+
+### 2026-12-27 – PUT an Repository-Update angeschlossen
+
+Der Fahrzeug-Controller nutzt jetzt die Update-Methode. Ein fehlender Datensatz führt zu 404; der gespeicherte Status bleibt beim SQL-Update erhalten. Alle 58 bestehenden Backend-Tests liefen in einer separaten Kopie erfolgreich. Gezielte Tests für Status-Erhalt und unbekannte IDs sowie eine manuelle PUT-Prüfung bleiben offen.
