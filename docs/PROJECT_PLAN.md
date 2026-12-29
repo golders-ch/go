@@ -456,3 +456,19 @@ Das VehicleRepository hat eine zusätzliche Update-Methode. JDBC aktualisiert nu
 ### 2026-12-27 – PUT an Repository-Update angeschlossen
 
 Der Fahrzeug-Controller nutzt jetzt die Update-Methode. Ein fehlender Datensatz führt zu 404; der gespeicherte Status bleibt beim SQL-Update erhalten. Alle 58 bestehenden Backend-Tests liefen in einer separaten Kopie erfolgreich. Gezielte Tests für Status-Erhalt und unbekannte IDs sowie eine manuelle PUT-Prüfung bleiben offen.
+
+### 2026-12-28 – Fahrzeug-API-Tests
+
+VehicleControllerTest prüft GET, POST, PUT und DELETE mit MockMvc und einer separaten H2-In-Memory-Datenbank. PUT prüft zusätzlich den Statuserhalt und eine unbekannte ID, DELETE die wiederholte Löschung. Testtransaktionen werden zurückgerollt. In einer separaten Projektkopie liefen alle 62 Backend-Tests erfolgreich. Die Reservierungs-API und OpenAPI-Dokumentation bleiben offen.
+
+### 2026-12-28 – Reservierungs-API begonnen
+
+ReservationRequest enthält Fahrzeug-ID, Start- und Endzeit. Der ReservationController und seine API-Tests stehen noch aus. Für diese kleine Ergänzung wurde kein neuer Testlauf ausgeführt.
+
+### 2026-12-28 – ReservationController ergänzt
+
+Der Controller bietet POST und GET für Reservierungen sowie PATCH für Bestätigung, Stornierung, Übernahme und Rückgabe. Er verwendet den bestehenden ReservationService für die Geschäftsregeln. Für die lokale Demo wird die Entra-ID der mitarbeitenden Person als employeeId-Parameter übergeben; eine Anmeldung und Rechteprüfung sind noch offen. Die bestehenden 62 Backend-Tests liefen in einer separaten Projektkopie erfolgreich. Eigene API-Tests für Reservierungen fehlen noch. Als Nächstes den POST-Ablauf gemeinsam durchgehen und die Endpunkte mit MockMvc prüfen. OpenAPI bleibt offen.
+
+### 2026-12-28 – Reservierungs-Controller vereinfacht
+
+Der Controller verwendet nur noch den ReservationService. Der Service lädt Fahrzeug und Mitarbeitende und sucht Reservierungen. Zwei neue Service-Testfälle prüfen das Anlegen und fehlende Referenzen. In einer separaten Projektkopie liefen 64 Backend-Tests erfolgreich. Eigene Reservierungs-API-Tests und OpenAPI bleiben offen.

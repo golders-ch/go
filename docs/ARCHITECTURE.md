@@ -86,3 +86,11 @@ React-/TypeScript-Oberfläche
 ## 2026-12-27 – Ergänzung zum Ist-Stand
 
 Die älteren Angaben zu ausschliesslich In-Memory-Repositories sind überholt. Spring verwendet JDBC-Repositories mit H2-Dateikonfiguration. Die In-Memory-Implementierungen stehen für Tests zur Verfügung. Der Service unterstützt Stornierung, Bestätigung und Übernahme. Die Rückgabe ist im Domänenmodell vorbereitet und im Service noch offen. Der Fahrzeugstatus umfasst AVAILABLE und RENTED. Die Frontend-Anbindung und REST-API bleiben offen.
+
+### 2026-12-28 – Reservierungs-API
+
+Der ReservationController nimmt HTTP-Anfragen an und nutzt den ReservationService für Buchungen und Statuswechsel. Für die lokale Demo wird die Mitarbeiter-ID als Anfrageparameter übergeben. Authentifizierung und Autorisierung fehlen noch. API-Tests für Reservierungen stehen aus.
+
+### 2026-12-28 – Reservierungsablauf
+
+Der ReservationController delegiert an den ReservationService. Dieser lädt die benötigten Objekte über die Repositories und koordiniert die Buchung. HTTP-Status und Antworten bleiben im Controller.

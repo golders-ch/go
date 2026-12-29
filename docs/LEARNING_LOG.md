@@ -432,3 +432,7 @@ ReservationTest prüft den erfolgreichen Wechsel von CONFIRMED nach ACTIVE sowie
 ### 2026-12-27 – Frontend-Prüfung und Anforderungen
 
 Der Fahrzeugtyp wurde an die Backend-Statuswerte angepasst. Die Unterschiede zwischen Lint, Build und Unit-Tests wurden besprochen. ESLint läuft im Frontend ohne Meldungen. Die Projektfolie fordert Unit-Tests für die Logik und bewertet sie mit 15 %. Ein Frontend-Testframework ist dort nicht ausdrücklich verlangt. Verständnis wurde noch nicht gesondert überprüft.
+
+### 2026-12-28 – Vereinfachung des Controllers
+
+Besprochen wurden die Aufgaben von API, Service und Repository. Die Suche wurde in den Service verschoben. Als nächster Lernschritt ist der neue Buchungsablauf gemeinsam durchzugehen.

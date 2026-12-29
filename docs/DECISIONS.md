@@ -192,3 +192,7 @@ einen Zeitraum als lokale Uhrzeit ohne Komplexität durch Zeitzonen korrekt ab.
 **Entscheidung:** PROVISIONAL und CONFIRMED dürfen storniert werden. ACTIVE und COMPLETED dürfen nicht storniert werden. CANCELLED ist bereits storniert; der Umgang mit wiederholtem Aufruf bleibt offen.
 
 **Begründung:** Nach der Fahrzeugübernahme soll die Rückgabe den weiteren Ablauf bestimmen.
+
+## 2026-12-28 – Mitarbeiterbezug in der lokalen Reservierungs-API
+
+Für die lokale Demo wird die Entra-ID als employeeId-Parameter übergeben und im Repository aufgelöst. Das ermöglicht die Buchung ohne vorhandene Anmeldung. Diese Übergabe ist keine Rechteprüfung und muss bei einer späteren Authentifizierung ersetzt oder abgesichert werden.

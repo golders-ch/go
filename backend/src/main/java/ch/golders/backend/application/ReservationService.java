@@ -6,6 +6,11 @@ import ch.golders.backend.domain.Vehicle;
 import ch.golders.backend.domain.VehicleStatus;
 import ch.golders.backend.domain.ReservationStatus;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.UUID;
+import java.time.LocalDateTime;
+import ch.golders.backend.domain.Employee;
+import ch.golders.backend.domain.EmployeeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,10 +21,49 @@ public class ReservationService {
 
     private final ReservationRepository reservationRepository;
     private final VehicleRepository vehicleRepository;
+    private final EmployeeRepository employeeRepository;
 
-    public ReservationService(ReservationRepository reservationRepository, VehicleRepository vehicleRepository) {
+    public ReservationService(ReservationRepository reservationRepository, VehicleRepository vehicleRepository,
+            EmployeeRepository employeeRepository) {
         this.reservationRepository = reservationRepository;
         this.vehicleRepository = vehicleRepository;
+        this.employeeRepository = employeeRepository;
+    }
+
+    @Transactional
+    public Reservation createReservation(String employeeId, String vehicleId,
+            LocalDateTime startDateTime, LocalDateTime endDateTime) {
+        Vehicle vehicle = vehicleRepository.findById(vehicleId);
+        if (vehicle == null) {
+            throw new NoSuchElementException("Vehicle not found");
+        }
+        Employee employee = findEmployee(employeeId);
+
+        String id = UUID.randomUUID().toString();
+        Reservation reservation = new Reservation(id, "GO-" + id.substring(0, 8).toUpperCase(),
+                startDateTime, endDateTime, ReservationStatus.PROVISIONAL, vehicle, employee);
+        reserve(reservation);
+        return reservation;
+    }
+
+    public Reservation findReservation(String id) {
+        Reservation reservation = reservationRepository.findById(id);
+        if (reservation == null) {
+            throw new NoSuchElementException("Reservation not found");
+        }
+        return reservation;
+    }
+
+    public List<Reservation> findReservationsByEmployee(String employeeId) {
+        return reservationRepository.findByEmployee(findEmployee(employeeId));
+    }
+
+    private Employee findEmployee(String id) {
+        Employee employee = employeeRepository.findByEntraId(id);
+        if (employee == null) {
+            throw new NoSuchElementException("Employee not found");
+        }
+        return employee;
     }
 
     List<Reservation> getReservationsByVehicle(Vehicle vehicle) {
