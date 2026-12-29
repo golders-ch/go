@@ -15,14 +15,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import ch.golders.backend.application.ReservationService;
 import ch.golders.backend.domain.Reservation;
 import ch.golders.backend.domain.ReservationStatus;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("/reservations")
-
+@Tag(name = "Reservations", description = "Manage vehicle reservations.")
 public class ReservationController {
 
     private final ReservationService reservationService;
@@ -31,6 +33,7 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
 
+    @Operation(summary = "Create a new reservation for a vehicle", description = "Creates a new reservation for a vehicle by providing the employee ID and reservation details.")
     @PostMapping
     public ResponseEntity<ReservationResponse> createReservation(@RequestParam String employeeId,
             @RequestBody ReservationRequest request) {
@@ -39,17 +42,20 @@ public class ReservationController {
         return ResponseEntity.status(HttpStatus.CREATED).body(ReservationResponse.from(reservation));
     }
 
+    @Operation(summary = "Get a reservation by ID", description = "Retrieves a reservation by its unique identifier.")
     @GetMapping("/{id}")
     public ReservationResponse getReservation(@PathVariable String id) {
         return ReservationResponse.from(reservationService.findReservation(id));
     }
 
+    @Operation(summary = "Get reservations for an employee", description = "Retrieves all reservations for a specific employee.")
     @GetMapping
     public List<ReservationResponse> getReservations(@RequestParam String employeeId) {
         return reservationService.findReservationsByEmployee(employeeId).stream()
                 .map(ReservationResponse::from).toList();
     }
 
+    @Operation(summary = "Confirm a reservation", description = "Confirms a reservation by its unique identifier.")
     @PatchMapping("/{id}/confirm")
     public ReservationResponse confirmReservation(@PathVariable String id) {
         Reservation reservation = reservationService.findReservation(id);
@@ -57,6 +63,7 @@ public class ReservationController {
         return ReservationResponse.from(reservation);
     }
 
+    @Operation(summary = "Cancel a reservation", description = "Cancels a reservation by its unique identifier.")
     @PatchMapping("/{id}/cancel")
     public ReservationResponse cancelReservation(@PathVariable String id) {
         Reservation reservation = reservationService.findReservation(id);
@@ -64,6 +71,7 @@ public class ReservationController {
         return ReservationResponse.from(reservation);
     }
 
+    @Operation(summary = "Mark a reservation as picked up", description = "Marks a reservation as picked up by its unique identifier.")
     @PatchMapping("/{id}/pickup")
     public ReservationResponse pickUp(@PathVariable String id) {
         Reservation reservation = reservationService.findReservation(id);
@@ -71,6 +79,7 @@ public class ReservationController {
         return ReservationResponse.from(reservation);
     }
 
+    @Operation(summary = "Return a reserved vehicle", description = "Returns a reserved vehicle by its unique identifier.")
     @PatchMapping("/{id}/return")
     public ReservationResponse returnVehicle(@PathVariable String id) {
         Reservation reservation = reservationService.findReservation(id);

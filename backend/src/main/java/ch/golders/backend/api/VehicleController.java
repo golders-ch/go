@@ -5,6 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import ch.golders.backend.domain.Vehicle;
 import ch.golders.backend.domain.VehicleRepository;
+import io.swagger.v3.oas.annotations.Operation;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
 
@@ -14,8 +16,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.UUID;
 
+@Tag(name = "Vehicles", description = "Manage company vehicles.")
 @RestController
 @RequestMapping("/vehicles")
 public class VehicleController {
@@ -26,11 +30,13 @@ public class VehicleController {
         this.vehicleRepository = vehicleRepository;
     }
 
+    @Operation(summary = "Get all vehicles", description = "Retrieves a list of all vehicles in the system.")
     @GetMapping
     public List<Vehicle> getVehicles() {
         return vehicleRepository.findAll();
     }
 
+    @Operation(summary = "Create a new vehicle", description = "Creates a new vehicle by providing the vehicle details.")
     @PostMapping
     public ResponseEntity<String> createVehicle(@RequestBody VehicleRequest request) {
         Vehicle vehicle = new Vehicle(
@@ -48,6 +54,7 @@ public class VehicleController {
         return ResponseEntity.status(HttpStatus.CREATED).body("Vehicle created successfully");
     }
 
+    @Operation(summary = "Delete a vehicle", description = "Deletes a vehicle by its unique identifier.")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteVehicle(@PathVariable String id) {
         Vehicle vehicle = vehicleRepository.findById(id);
@@ -58,6 +65,7 @@ public class VehicleController {
         return ResponseEntity.ok("Vehicle deleted successfully");
     }
 
+    @Operation(summary = "Update a vehicle", description = "Updates a vehicle's details by its unique identifier.")
     @PutMapping("/{id}")
     public ResponseEntity<String> updateVehicle(@PathVariable String id, @RequestBody VehicleRequest request) {
 
