@@ -94,3 +94,13 @@ Der ReservationController nimmt HTTP-Anfragen an und nutzt den ReservationServic
 ### 2026-12-28 – Reservierungsablauf
 
 Der ReservationController delegiert an den ReservationService. Dieser lädt die benötigten Objekte über die Repositories und koordiniert die Buchung. HTTP-Status und Antworten bleiben im Controller.
+
+
+### 2026-12-30 – Fahrzeugliste im Frontend
+
+HomePage ruft beim Öffnen GET /vehicles auf. Vite leitet diesen Pfad lokal an Spring Boot auf Port 8080 weiter. Liste und Details verwenden dieselbe Antwort. Die Reservierung bleibt im Frontend lokal.
+
+
+### 2026-12-30 – Demo-Benutzerwahl
+
+Spring Boot führt nach schema.sql die Datei data.sql aus. Die lokale Demo erhält zwei EMPLOYEE-Profile und ein ADMIN-Profil. Die Auswahl im React-State employeeId verwendet dieselben IDs. Die Fahrzeugliste bleibt gemeinsam. Das bestehende Employee-Modell bleibt unverändert.

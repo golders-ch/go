@@ -436,3 +436,27 @@ Der Fahrzeugtyp wurde an die Backend-Statuswerte angepasst. Die Unterschiede zwi
 ### 2026-12-28 – Vereinfachung des Controllers
 
 Besprochen wurden die Aufgaben von API, Service und Repository. Die Suche wurde in den Service verschoben. Als nächster Lernschritt ist der neue Buchungsablauf gemeinsam durchzugehen.
+
+
+### 2026-12-30 – Fahrzeugliste im Frontend
+
+useEffect startet den Abruf mit fetch. response.ok zeigt an, ob der HTTP-Aufruf erfolgreich war. setVehicles speichert die Liste im React-State und React aktualisiert die Karten. Offene Lernfrage – warum unterscheiden wir Ladezustand, leere Antwort und Fehler?
+
+### 2026-12-30 – Lernpunkt für den Schulvortrag zur Startervorlage
+
+Die 404-Seite mit dem shadcn/ui-Button „Go home“ stammt aus der Microsoft-Vorlage. Für die Fahrzeugkarte `VehicleItem` in `home.tsx` nutzt GO direkt Tailwind-Klassen. Daran lässt sich zeigen, wie man fertige Komponenten übernimmt und eigene Oberflächen mit denselben CSS-Werkzeugen gestaltet.
+
+**So prüfe ich die Herkunft** – Ich vergleiche die lokale `not-found.tsx` mit dem [Original von Microsoft](https://github.com/microsoft/PowerAppsCodeApps/blob/main/templates/starter/src/pages/not-found.tsx) und folge dem Import von `Button` zur lokalen Datei `src/components/ui/button.tsx`. Die Paketliste allein zeigt nicht, welche Komponente eine Seite verwendet.
+
+**Was habe ich gelernt?** Ich kann am Quellcode erkennen, welche Komponenten aus der Vorlage stammen und wie ich eigene Fahrzeugkarten mit Tailwind gestalte.
+
+Laut `07_Semesterprojekt.pdf` (Seite 7) sind für die Präsentation ca. 15 Minuten vorgesehen. Sie umfasst eine Demo, die Struktur und Highlights des Quellcodes sowie eine individuelle Reflexion. Für Fragen ist keine Dauer angegeben.
+
+### 2026-12-30 – Offene Pendenz für den Schulvortrag
+
+- [ ] Soll ich die manuelle Tastaturbedienung von `VehicleItem` in [home.tsx](../frontend/src/pages/home.tsx) beibehalten, vereinfachen oder entfernen? Für Rückfragen der Dozentin möchte ich erklären können, wie `role`, `tabIndex`, `onKeyDown`, `preventDefault()` und `onSelect()` zusammenspielen. Als mögliche Vereinfachung prüfen, ob ein natives `<button>` mit eingebauter Bedienung per Enter und Leertaste passt.
+
+
+### 2026-12-30 – Demo-Benutzerwahl
+
+Ein kontrolliertes Auswahlfeld verbindet den angezeigten Eintrag mit dem React-State. Beim Wechsel werden die bisherigen Formulareingaben zurückgesetzt. Offene Lernfrage: Warum reicht eine im Browser gewählte Mitarbeiter-ID für die Demo, aber nicht für die Prüfung von Zugriffsrechten?

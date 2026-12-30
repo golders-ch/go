@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 interface Vehicle {
   id: string;
@@ -14,57 +14,15 @@ interface Vehicle {
   status: "AVAILABLE" | "RENTED";
 }
 
-const vehicles: Vehicle[] = [
-  {
-  id: "1",
-  make: "Toyota",
-  model: "Corolla",
-  transmission: "Automatic",
-  licensePlate: "ABC-123",
-  seats: 5,
-  doors: 4,
-  payloadCapacity: 500,
-  cargoVolume: 300,
-  fuelType: "PETROL",
-  status: "AVAILABLE"
-  },
-  {
-    id: "2",
-    make: "Honda",
-    model: "Civic",
-    transmission: "Manual",
-    licensePlate: "XYZ-789",
-    seats: 5,
-    doors: 4,
-    payloadCapacity: 450,
-    cargoVolume: 280,
-    fuelType: "PETROL",
-    status: "AVAILABLE"
-  },
-  {
-    id: "3",
-    make: "Ford",
-    model: "Focus",
-    transmission: "Automatic",
-    licensePlate: "LMN-456",
-    seats: 5,
-    doors: 4,
-    payloadCapacity: 480,
-    cargoVolume: 290,
-    fuelType: "PETROL",
-    status: "AVAILABLE"
-  }
-];
-
-
-const VehicleItem = ({ vehicle, onSelect }: {
+const VehicleItem = ({ vehicle, onSelect, isSelected }: {
   vehicle: Vehicle;
+  isSelected: boolean;
   onSelect: () => void;
 }) => (
   <div
-    className="h-28 cursor-pointer rounded-2xl border border-gray-200
-               border-l-4 border-l-teal-500 bg-white p-5
-               shadow-sm transition-shadow hover:shadow-md"
+    className={`cursor-pointer border-b border-[#d9e4d9] px-4 py-4
+      outline-[#1b5947] transition-colors
+      ${isSelected ? "bg-[#dcefd5]" : "hover:bg-[#edf5e8]"}`}
     onClick={onSelect}
     role="button"
     tabIndex={0}
@@ -76,19 +34,20 @@ const VehicleItem = ({ vehicle, onSelect }: {
     }}
   >
     <div className="flex items-start justify-between gap-3">
-      <div>
-        <h3 className="text-xl font-bold text-gray-900">
-          {vehicle.make}
-        </h3>
-        <p className="text-sm text-gray-500">
-          {vehicle.model}
-        </p>
-      </div>
+<div className="grid flex-1 grid-cols-2 items-center gap-2 text-sm text-[#526c61] lg:grid-cols-[2fr_1fr_1fr_1.5fr_1fr]">
+  <h3 className="col-span-2 text-base font-bold text-[#103f40] lg:col-span-1">
+    {vehicle.make} {vehicle.model}
+  </h3>
+  <span>{vehicle.licensePlate}</span>
+  <span>{vehicle.seats} seats</span>
+  <span>{vehicle.transmission}</span>
+  <span>{vehicle.fuelType}</span>
+</div>
 
-      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
+      <span className={`rounded-full px-3 py-1 text-base font-semibold ${
         vehicle.status === "AVAILABLE"
-          ? "bg-green-100 text-green-700"
-          : "bg-gray-100 text-gray-600"
+          ? "bg-[#e4f1e3] text-[#16553e]"
+          : "bg-[#edf0ea] text-[#46594f]"
       }`}>
         {vehicle.status}
       </span>
@@ -98,78 +57,36 @@ const VehicleItem = ({ vehicle, onSelect }: {
 
 
 const VehicleDetails = ({ vehicle, onSelect } : { vehicle: Vehicle; onSelect: () => void }) => (
-<>  
-  <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+<div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#d9e4d9] pt-5">
+  <div>
+    <h3 className="text-base font-bold text-[#103f40]">
+      {vehicle.make} {vehicle.model}
+    </h3>
+    <p className="text-sm text-[#526c61]">
+      {vehicle.licensePlate} · {vehicle.seats} seats · {vehicle.fuelType}
+    </p>
+  </div>
 
-    <div className="flex items-start justify-between mb-4">
-      <div>
-        <h3 className="text-xl font-bold text-gray-900">
-          {vehicle.make}
-        </h3>
-        <p className="text-sm text-gray-500">
-          {vehicle.model}
-        </p>
-      </div>
-
-      <span className={
-        `rounded-full px-3 py-1 text-xs font-semibold ${
-          vehicle.status === "AVAILABLE"
-            ? "bg-green-100 text-green-700"
-            : "bg-gray-100 text-gray-700"
-        }`
-      }>
-        {vehicle.status}
-      </span>
-    </div>
-      <div className="grid grid-cols-2 gap-3 border-t pt-4 text-sm">
-        <div>
-          <p className="text-gray-500">License Plate</p>
-          <p className="font-medium">{vehicle.licensePlate}</p>
-        </div>
-        <div>
-          <p className="text-gray-500">Seats</p>
-          <p className="font-medium">{vehicle.seats}</p>
-        </div>
-        <div>
-          <p className="text-gray-500">Doors</p>
-          <p className="font-medium">{vehicle.doors}</p>
-        </div>
-        <div>
-          <p className="text-gray-500">Fuel Type</p>
-          <p className="font-medium">{vehicle.fuelType}</p>
-        </div>
-        <div>
-          <p className="text-gray-500">Payload Capacity</p>
-          <p className="font-medium">{vehicle.payloadCapacity}</p>
-        </div>
-        <div>
-          <p className="text-gray-500">Cargo Volume</p>
-          <p className="font-medium">{vehicle.cargoVolume}</p>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        onClick={onSelect}
-        className="mt-4 w-full rounded-lg bg-teal-600 px-4 py-2
-                  font-medium text-white hover:bg-teal-700"
-      >
-        Reserve Vehicle
-      </button>
-
-    </div>
-  </>
+  <button
+    type="button"
+    onClick={onSelect}
+    className="rounded-lg bg-[#1b5947] px-5 py-2 font-medium text-white hover:bg-[#0d3f36]"
+  >
+    Reserve
+  </button>
+</div>
 )
 
 const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndDateTime, attempted }: { startDateTime: string, endDateTime: string, setStartDateTime: (value: string) => void, setEndDateTime: (value: string) => void, attempted: boolean }) => {
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-      <h3 className="mb-4 text-xl font-bold text-gray-900">
-        Reservation period
+
+    <div>
+      <h3 className="mb-4 text-xl font-bold text-[#103f40]">
+        New Reservation
       </h3>
 
-      <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="start" className="mb-1 block text-sm font-medium">
             From
@@ -180,10 +97,10 @@ const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndD
             value={startDateTime}
             max={endDateTime}
             onChange={(event) => setStartDateTime(event.target.value)}
-            className="w-full rounded-lg border border-gray-300 p-2"
+            className={`w-full rounded-lg border border-[#a4bcad] bg-[#f3f8f1] accent-[#1b5947] outline-[#1b5947] p-2 focus:text-[#103f40] ${startDateTime === "" ? "text-transparent" : "text-[#103f40]"}`}
           />
           {attempted && !startDateTime && (
-            <p className="text-red-500 text-sm mt-1">Please enter a start date.</p>
+            <p className="text-[#a1342c] text-sm mt-1">Please enter a start date.</p>
           )}
         </div>
 
@@ -197,13 +114,13 @@ const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndD
             value={endDateTime}
             min={startDateTime}
             onChange={(event) => setEndDateTime(event.target.value)}
-            className="w-full rounded-lg border border-gray-300 p-2"
+            className={`w-full rounded-lg border border-[#a4bcad] bg-[#f3f8f1] accent-[#1b5947] outline-[#1b5947] p-2 focus:text-[#103f40] ${startDateTime === "" ? "text-transparent" : "text-[#103f40]"}`}
           />
           {attempted && !endDateTime && (
-            <p className="text-red-500 text-sm mt-1">Please enter an end date.</p>
+            <p className="text-[#a1342c] text-sm mt-1">Please enter an end date.</p>
           )}
           {startDateTime && endDateTime && new Date(startDateTime) >= new Date(endDateTime) && (
-            <p className="text-red-500 text-sm mt-1">End date must be after start date.</p>
+            <p className="text-[#a1342c] text-sm mt-1">End date must be after start date.</p>
           )}
         </div>
       </div>
@@ -221,55 +138,98 @@ function reserveVehicle(startDateTime: string, endDateTime: string) {
 }
 
 export default function HomePage() {
+  const [employeeId, setEmployeeId] = useState("demo-employee-1");
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    async function loadVehicles() {
+      try {
+        const response = await fetch("/vehicles");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data: Vehicle[] = await response.json();
+        if (!Array.isArray(data)) throw new Error("Expected a vehicle list");
+        setVehicles(data);
+      } catch {
+        setLoadFailed(true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadVehicles();
+  }, []);
+
   const [attempted, setAttempted] = useState(false);
-  const [selectedVehicleId, setSelectedVehicleId] = useState<string>("");
+  const [selectedVehicleId, setSelectedVehicleId] = useState("");
   const selectedVehicle = vehicles.find(vehicle => vehicle.id === selectedVehicleId);
   const [startDateTime, setStartDateTime] = useState("");
   const [endDateTime, setEndDateTime] = useState("");
 
   return (
-    <>
-    <nav className="flex items-center justify-between flex-wrap bg-teal-500 p-6">
+    <div className="flex h-dvh flex-col">
+    <nav className="flex items-center justify-between flex-wrap gap-3 bg-linear-to-br from-[#0d3f36] via-[#1b5947] to-[#447961] p-6 rounded xl">
+
       <div className="flex items-center flex-shrink-0 text-white mr-6">
         <svg className="fill-current h-8 w-8 mr-2" width="54" height="54" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 22.1c1.8-7.2 6.3-10.8 13.5-10.8 10.8 0 12.15 8.1 17.55 9.45 3.6.9 6.75-.45 9.45-4.05-1.8 7.2-6.3 10.8-13.5 10.8-10.8 0-12.15-8.1-17.55-9.45-3.6-.9-6.75.45-9.45 4.05zM0 38.3c1.8-7.2 6.3-10.8 13.5-10.8 10.8 0 12.15 8.1 17.55 9.45 3.6.9 6.75-.45 9.45-4.05-1.8 7.2-6.3 10.8-13.5 10.8-10.8 0-12.15-8.1-17.55-9.45-3.6-.9-6.75.45-9.45 4.05z"/></svg>
         <span className="font-semibold text-xl tracking-tight">Go - Car reservation</span>
       </div>
-      <div className="block lg:hidden">
-        <button className="flex items-center px-3 py-2 border rounded text-teal-200 border-teal-400 hover:text-white hover:border-white">
-          <svg className="fill-current h-3 w-3" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><title>Menu</title><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/></svg>
-        </button>
-      </div>
-      <div className="w-full block flex-grow lg:flex lg:items-center lg:w-auto">
-        <div className="text-sm lg:flex-grow">
-        </div>
-        <div>
-          <a href="#" className="inline-block text-sm px-4 py-2 leading-none border rounded text-white border-white hover:border-transparent hover:text-teal-500 hover:bg-white mt-4 lg:mt-0">Admin</a>
-        </div>
-      </div>
+      <label className="ml-auto flex items-center gap-3 text-sm font-medium text-white">
+        <span className="sr-only">Demo user</span>
+        <select
+          className="cursor-pointer rounded-md bg-[#e4f1e3] px-3 py-2 text-[#0d3f36] focus-visible:outline-2 focus-visible:outline-white"
+          value={employeeId}
+          onChange={(event) => {
+            setEmployeeId(event.target.value);
+            setSelectedVehicleId("");
+            setStartDateTime("");
+            setEndDateTime("");
+            setAttempted(false);
+          }}
+        >
+          <option value="demo-employee-1">Employee 1</option>
+          <option value="demo-employee-2">Employee 2</option>
+          <option value="demo-admin">Admin</option>
+        </select>
+      </label>
     </nav>
-    <div className="flex mx-20 my-20 grid grid-cols-2 gap-2 bg-gray-100">
-      <div className="h-full grid place-items-left col-span-1 bg-gray-50">
-        <div className="grid h-96 grid-cols-1 auto-rows-[minmax(5rem,1fr)] gap-2 overflow-y-auto">
-          {vehicles.map((vehicle) => <VehicleItem key={vehicle.id} vehicle={vehicle} onSelect={() => setSelectedVehicleId(vehicle.id)} />)}
-        </div>
-      </div>
-      <div className="col-span-1 bg-gray-50 gap-2 flex flex-col">
-        {selectedVehicle && (
-          <>
-            <ReservationForm attempted={attempted} startDateTime={startDateTime} endDateTime={endDateTime} setStartDateTime={setStartDateTime} setEndDateTime={setEndDateTime} />
-            <VehicleDetails vehicle={selectedVehicle} onSelect={() => {
-              setAttempted(true);
-              if (startDateTime && endDateTime && new Date(startDateTime) < new Date(endDateTime)) {
-                reserveVehicle(startDateTime, endDateTime);
-              }
-            }} />
-          </>
-        )}
-      </div>
-      <div className="col-span-2 bg-gray-50">
+    <div className="my-5 min-h-0 flex flex-col gap-5 bg-[#f5f5ef]">
+      <div className="col-span-2 bg-[#f5f5ef]">
         <p>Container 3</p>
       </div>
+
+
+      <div className="rounded-xl border border-[#d9e4d9] bg-white p-5 shadow-sm">
+        <ReservationForm attempted={attempted} startDateTime={startDateTime} endDateTime={endDateTime} setStartDateTime={setStartDateTime} setEndDateTime={setEndDateTime} />
+        {selectedVehicle && (
+          <VehicleDetails vehicle={selectedVehicle} onSelect={() => {
+            setAttempted(true);
+            if (startDateTime && endDateTime && new Date(startDateTime) < new Date(endDateTime)) {
+              reserveVehicle(startDateTime, endDateTime);
+            }
+          }} />
+        )}
+      </div>
+
+
+      <div className="flex min-h-56 flex-col rounded-xl border border-[#d9e4d9] bg-white p-5 shadow-sm">
+
+        <h3 className="mb-4 text-xl font-bold text-[#103f40]">
+        Available Vehicles
+      </h3>
+        <div className="grid min-h-0 grid-cols-1 auto-rows-max content-start overflow-y-auto [scrollbar-width:none]">
+
+          {loading && <p role="status">Loading vehicles...</p>}
+          {loadFailed && <p role="alert">Could not load vehicles. Please reload the page.</p>}
+          {!loading && !loadFailed && vehicles.length === 0 && (
+            <p role="status">No vehicles found.</p>
+          )}
+          {vehicles.map((vehicle) => <VehicleItem key={vehicle.id} vehicle={vehicle} isSelected={vehicle.id === selectedVehicleId} onSelect={() => setSelectedVehicleId(vehicle.id)} />)}
+        </div>
+      </div>
     </div>
-    </>
+    </div>
   )
 }

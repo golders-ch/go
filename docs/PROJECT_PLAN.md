@@ -472,3 +472,13 @@ Der Controller bietet POST und GET für Reservierungen sowie PATCH für Bestäti
 ### 2026-12-28 – Reservierungs-Controller vereinfacht
 
 Der Controller verwendet nur noch den ReservationService. Der Service lädt Fahrzeug und Mitarbeitende und sucht Reservierungen. Zwei neue Service-Testfälle prüfen das Anlegen und fehlende Referenzen. In einer separaten Projektkopie liefen 64 Backend-Tests erfolgreich. Eigene Reservierungs-API-Tests und OpenAPI bleiben offen.
+
+
+### 2026-12-30 – Fahrzeugliste im Frontend
+
+Die Startseite lädt die Fahrzeugliste über GET /vehicles. TypeScript, Vite-Build und ESLint für die beiden geänderten Dateien erfolgreich. Der Vite-Proxy lieferte HTTP 200. In Edge zeigten beide Karten nach Auswahl die passenden Details. Offen sind die Browserprüfung mit leerer Liste und bei API-Fehlern sowie die separate Reservierungsanbindung.
+
+
+### 2026-12-30 – Demo-Benutzerwahl
+
+Die drei Demoprofile und die Auswahl im Header sind implementiert. Ein zweimaliger SQL-Test in separatem H2 ergab genau drei Profile. Als Nächstes die gewählte ID für Buchung und persönliche Liste verwenden. Admin-Funktionen und Rechteprüfung bleiben offen.

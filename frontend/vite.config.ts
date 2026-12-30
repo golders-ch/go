@@ -11,6 +11,11 @@ export default defineConfig({
     tailwindcss(),
     powerApps()
   ],
+  server: {
+    proxy: {
+      '^/vehicles$': 'http://localhost:8080',
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

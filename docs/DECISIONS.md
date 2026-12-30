@@ -196,3 +196,13 @@ einen Zeitraum als lokale Uhrzeit ohne Komplexität durch Zeitzonen korrekt ab.
 ## 2026-12-28 – Mitarbeiterbezug in der lokalen Reservierungs-API
 
 Für die lokale Demo wird die Entra-ID als employeeId-Parameter übergeben und im Repository aufgelöst. Das ermöglicht die Buchung ohne vorhandene Anmeldung. Diese Übergabe ist keine Rechteprüfung und muss bei einer späteren Authentifizierung ersetzt oder abgesichert werden.
+
+
+### 2026-12-30 – Fahrzeugliste im Frontend
+
+Für die lokale Entwicklung leitet Vite den exakten Pfad /vehicles an http://localhost:8080 weiter. So kann React eine relative URL verwenden und das Backend benötigt keine Änderung der CORS-Konfiguration. Für ein Deployment muss der Webserver diesen Pfad bereitstellen.
+
+
+### 2026-12-30 – Demo-Benutzerwahl
+
+Für die Schulpräsentation simuliert ein Dropdown den Wechsel zwischen zwei Mitarbeitenden und einem Admin. Die lokalen IDs sind fest vorgegeben und werden beim Start nur ergänzt. Die Auswahl ist frei änderbar und bietet keine Zugriffskontrolle. Eine spätere Anmeldung muss die Identität serverseitig prüfen.
