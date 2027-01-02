@@ -79,6 +79,13 @@ public class Vehicle {
         return status;
     }
 
+    public void deactivate() {
+        if (status != VehicleStatus.AVAILABLE) {
+            throw new IllegalStateException("Only available vehicles can be deactivated.");
+        }
+        status = VehicleStatus.INACTIVE;
+    }
+
     public void rent() {
         if (this.status != VehicleStatus.AVAILABLE) {
             throw new IllegalStateException("Vehicle cannot be rented in the current status.");

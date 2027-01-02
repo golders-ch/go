@@ -104,3 +104,23 @@ HomePage ruft beim Öffnen GET /vehicles auf. Vite leitet diesen Pfad lokal an S
 ### 2026-12-30 – Demo-Benutzerwahl
 
 Spring Boot führt nach schema.sql die Datei data.sql aus. Die lokale Demo erhält zwei EMPLOYEE-Profile und ein ADMIN-Profil. Die Auswahl im React-State employeeId verwendet dieselben IDs. Die Fahrzeugliste bleibt gemeinsam. Das bestehende Employee-Modell bleibt unverändert.
+
+### 2027-01-01 – Meine Reservationen
+
+Die HomePage lädt GET /reservations mit employeeId beim Start, Profilwechsel und nach erfolgreicher Buchung. Die Effektbereinigung verwirft verspätete Antworten. ReservationItem erhält Reservation und Fahrzeug als Props.
+
+### 2027-01-01 – Confirm
+
+ReservationItem ruft beim Klick auf Confirm die parameterlose Funktion onConfirm auf. Die HomePage bindet die Buchungs-ID beim Erzeugen der Zeile. HomePage sendet PATCH /reservations/{id}/confirm und verwendet dieselbe Aktualisierungsfunktion wie nach einer neuen Buchung.
+
+### 2027-01-01 – Reservationsaktionen
+
+HomePage nutzt updateReservation für die vier PATCH-Endpunkte. Bei Erfolg lädt sie die Reservationen neu, bei Abholung und Rückgabe zusätzlich die Fahrzeuge.
+
+### 2027-01-01 – Ansichtswechsel
+
+HomePage steuert zwei Ansichten über lokalen State ohne neue Route. Navigation und Profilwahl bleiben gemeinsam sichtbar.
+
+### 2027-01-01 – Fahrzeug deaktivieren
+
+PATCH /vehicles/{id}/deactivate?employeeId=… prüft die gespeicherte Demorolle in VehicleService. Buchung und Deaktivierung sperren die Fahrzeugzeile innerhalb ihrer Transaktion. Das bestehende Textfeld speichert INACTIVE. Die frei wählbare Demo-ID ersetzt keine Authentifizierung.

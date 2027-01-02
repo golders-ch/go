@@ -51,6 +51,12 @@ public class JdbcVehicleRepository implements VehicleRepository {
     }
 
     @Override
+    public Vehicle findByIdForUpdate(String id) {
+        return jdbcTemplate.query("SELECT * FROM vehicle WHERE id = ? FOR UPDATE",
+                this::mapVehicle, id).stream().findFirst().orElse(null);
+    }
+
+    @Override
     public List<Vehicle> findAll() {
         return jdbcTemplate.query("SELECT * FROM vehicle", this::mapVehicle);
     }

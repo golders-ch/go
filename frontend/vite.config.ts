@@ -13,7 +13,8 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-      '^/vehicles$': 'http://localhost:8080',
+      '/vehicles': 'http://localhost:8080',
+      '/reservations': 'http://localhost:8080'
     },
   },
   resolve: {

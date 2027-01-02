@@ -33,7 +33,7 @@ public class ReservationService {
     @Transactional
     public Reservation createReservation(String employeeId, String vehicleId,
             LocalDateTime startDateTime, LocalDateTime endDateTime) {
-        Vehicle vehicle = vehicleRepository.findById(vehicleId);
+        Vehicle vehicle = vehicleRepository.findByIdForUpdate(vehicleId);
         if (vehicle == null) {
             throw new NoSuchElementException("Vehicle not found");
         }
@@ -87,6 +87,9 @@ public class ReservationService {
     }
 
     public void reserve(Reservation newReservation) {
+        if (newReservation.getVehicle().getStatus() == VehicleStatus.INACTIVE) {
+            throw new IllegalStateException("Inactive vehicles cannot be reserved.");
+        }
         if (overlapsExistingReservations(newReservation)) {
             throw new IllegalStateException("The reservation overlaps an existing reservation.");
         }

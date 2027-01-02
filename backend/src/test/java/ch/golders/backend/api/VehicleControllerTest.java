@@ -1,6 +1,14 @@
 package ch.golders.backend.api;
 
 import static org.hamcrest.Matchers.hasItem;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import ch.golders.backend.domain.ReservationStatus;
+import ch.golders.backend.domain.ReservationRepository;
+import ch.golders.backend.domain.Reservation;
+import ch.golders.backend.domain.EmployeeRepository;
+import java.time.LocalDateTime;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -48,6 +56,54 @@ class VehicleControllerTest {
 
     @Autowired
     private VehicleRepository vehicleRepository;
+
+    @Autowired
+    private ReservationRepository reservations;
+
+    @Autowired
+    private EmployeeRepository employees;
+
+    private static final String DEACTIVATE = "/vehicles/test-vehicle/deactivate";
+
+    @Test
+    void onlyAdminCanDeactivateAndInactiveVehiclesCannotBeBooked() throws Exception {
+        vehicleRepository.save(testVehicle());
+        mockMvc.perform(patch(DEACTIVATE).param("employeeId", "demo-employee-1"))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(patch(DEACTIVATE).param("employeeId", "demo-admin"))
+                .andExpect(status().isNoContent());
+        assertEquals(VehicleStatus.INACTIVE, vehicleRepository.findById("test-vehicle").getStatus());
+        mockMvc.perform(post("/reservations").param("employeeId", "demo-employee-1")
+                .contentType(MediaType.APPLICATION_JSON).content("""
+                  {"vehicleId":"test-vehicle","startDateTime":"2035-01-01T10:00","endDateTime":"2035-01-01T11:00"}
+                  """)).andExpect(status().isConflict());
+    }
+
+    @Test
+    void rentedVehicleCannotBeDeactivated() throws Exception {
+        Vehicle car = testVehicle();
+        car.rent();
+        vehicleRepository.save(car);
+        mockMvc.perform(patch(DEACTIVATE).param("employeeId", "demo-admin"))
+                .andExpect(status().isConflict());
+        assertEquals(VehicleStatus.RENTED, vehicleRepository.findById(car.getId()).getStatus());
+    }
+
+    @ParameterizedTest
+    @EnumSource(ReservationStatus.class)
+    void onlyClosedReservationsAllowDeactivation(ReservationStatus state) throws Exception {
+        Vehicle car = testVehicle();
+        vehicleRepository.save(car);
+        LocalDateTime start = LocalDateTime.of(2035, 1, 1, 10, 0);
+        reservations.save(new Reservation("booking", "GO-TEST", start, start.plusHours(1),
+                state, car, employees.findByEntraId("demo-employee-1")));
+        boolean closed = state == ReservationStatus.CANCELLED || state == ReservationStatus.COMPLETED;
+        mockMvc.perform(patch(DEACTIVATE).param("employeeId", "demo-admin"))
+                .andExpect(closed ? status().isNoContent() : status().isConflict());
+        assertEquals(closed ? VehicleStatus.INACTIVE : VehicleStatus.AVAILABLE,
+                vehicleRepository.findById(car.getId()).getStatus());
+        assertEquals(car.getId(), reservations.findById("booking").getVehicle().getId());
+    }
 
     private Vehicle testVehicle() {
         return new Vehicle("test-vehicle", "VW", "Golf", 5, 4,

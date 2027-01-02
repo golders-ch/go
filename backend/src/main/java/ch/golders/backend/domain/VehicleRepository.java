@@ -7,6 +7,10 @@ public interface VehicleRepository {
 
     Vehicle findById(String id);
 
+    default Vehicle findByIdForUpdate(String id) {
+        return findById(id);
+    }
+
     List<Vehicle> findAll();
 
     boolean update(Vehicle vehicle);

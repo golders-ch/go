@@ -482,3 +482,23 @@ Die Startseite lädt die Fahrzeugliste über GET /vehicles. TypeScript, Vite-Bui
 ### 2026-12-30 – Demo-Benutzerwahl
 
 Die drei Demoprofile und die Auswahl im Header sind implementiert. Ein zweimaliger SQL-Test in separatem H2 ergab genau drei Profile. Als Nächstes die gewählte ID für Buchung und persönliche Liste verwenden. Admin-Funktionen und Rechteprüfung bleiben offen.
+
+### 2027-01-01 – Meine Reservationen
+
+Buchung und persönliche Liste sind im Frontend verbunden. TypeScript und ESLint bestanden. Offen bleiben der Browsercheck und die Aktionen der einzelnen Buchungen.
+
+### 2027-01-01 – Confirm
+
+Confirm ist angebunden. TypeScript, ESLint und isolierte Prüfungen mit simulierten Antworten bestanden. Browserprüfung, Cancel, Pick Up und Return bleiben offen.
+
+### 2027-01-01 – Reservationsaktionen
+
+Alle vier Aktionen angebunden. TypeScript, ESLint und simulierte Klicks für fünf Status inklusive HTTP-Fehler, Netzfehler und laufender Anfrage geprüft. Browsercheck mit echtem Backend offen.
+
+### 2027-01-01 – Ansichtswechsel
+
+Ansichten getrennt. TypeScript, ESLint und simulierter Wechsel mit Profil und Datumswerten geprüft. Visuelle Kontrolle im Browser offen.
+
+### 2027-01-01 – Fahrzeug deaktivieren
+
+Deaktivierung umgesetzt. 91 Backend-Tests bestanden, TypeScript und ESLint ohne Fehler. Rollenwechsel, Filter und Klickablauf simuliert. Browserprüfung nach Backend-Neustart offen.

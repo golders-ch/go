@@ -10,6 +10,10 @@ import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
 
+import ch.golders.backend.application.VehicleService;
+import java.util.NoSuchElementException;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,8 +30,26 @@ public class VehicleController {
 
     private final VehicleRepository vehicleRepository;
 
-    public VehicleController(VehicleRepository vehicleRepository) {
+    private final VehicleService vehicleService;
+
+    public VehicleController(VehicleRepository vehicleRepository, VehicleService vehicleService) {
         this.vehicleRepository = vehicleRepository;
+        this.vehicleService = vehicleService;
+    }
+
+    @Operation(summary = "Deactivate an available vehicle without open reservations")
+    @PatchMapping("/{id}/deactivate")
+    public ResponseEntity<String> deactivateVehicle(@PathVariable String id, @RequestParam String employeeId) {
+        try {
+            vehicleService.deactivate(id, employeeId);
+            return ResponseEntity.noContent().build();
+        } catch (SecurityException exception) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
+        } catch (NoSuchElementException exception) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(exception.getMessage());
+        } catch (IllegalStateException exception) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(exception.getMessage());
+        }
     }
 
     @Operation(summary = "Get all vehicles", description = "Retrieves a list of all vehicles in the system.")

@@ -77,3 +77,25 @@ Lokaler Datenbankzugriff mit der H2-Shell ist in [H2_DATABASE_GUIDE.md](./H2_DAT
 ### 2026-12-30 – Demo-Benutzerwahl
 
 Im Kopfbereich ersetzt ein Dropdown den Admin-Button. Die Beschriftung „Demo user“ ist nur für Screenreader vorgesehen. Nach dem Laden ist Employee 1 aktiv. Ein Wechsel zu Employee 2 oder Admin setzt Fahrzeugwahl, Zeitraum und Validierung zurück. Spring Boot ergänzt beim Start fehlende Profile aus data.sql. Der Wechsel simuliert die Identität lokal. Er aktiviert noch keine Fahrzeugverwaltung.
+
+### 2027-01-01 – Meine Reservationen
+
+Unter My Reservations erscheinen die Buchungen des im Dropdown gewählten Demoprofils. Nach erfolgreicher Buchung wird die Liste neu geladen. Die Aktionsknöpfe der einzelnen Zeilen haben noch keine Funktion.
+Die Reservationszeile zeigt Start und Ende im Schweizer Datumsformat mit Uhrzeit. Auf schmalen Bildschirmen stehen die Aktionen in einer eigenen Zeile.
+
+### 2027-01-01 – Confirm
+
+Unter My Reservations bestätigt Confirm eine provisorische Buchung. Während der Anfrage sind die Bestätigungsknöpfe gesperrt. Cancel, Pick Up und Return sind noch ohne Funktion.
+
+### 2027-01-01 – Reservationsaktionen
+
+Provisorische Buchungen lassen sich mit Confirm bestätigen oder mit Cancel stornieren. Bestätigte Buchungen erlauben Pick Up oder Cancel. Nach Abholung steht Return zur Verfügung. Abgeschlossene und stornierte Buchungen zeigen keine Aktionen.
+2027-01-01 – My Reservations zeigt den Status als Text mit farbigem Hintergrund. Gold steht für provisorisch, Grün für bestätigt, Blau für aktiv, Grau für abgeschlossen und Altrosa für storniert.
+
+### 2027-01-01 – Ansichtswechsel
+
+New Reservation zeigt beim Öffnen Formular und Fahrzeuge. My Reservations zeigt die persönlichen Buchungen. Beim Hin- und Herwechseln bleiben Profil, Zeitraum und Fahrzeugauswahl erhalten.
+
+### 2027-01-01 – Fahrzeug deaktivieren
+
+Im Profil Admin unter New Reservation rechts neben dem Treibstoff Deactivate wählen und bestätigen. Vermietete Fahrzeuge und Fahrzeuge mit offenen Buchungen sind gesperrt. Das Fahrzeug verschwindet aus der Auswahl, frühere Buchungen bleiben sichtbar. Keine Reaktivierung im UI.

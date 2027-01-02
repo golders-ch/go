@@ -460,3 +460,24 @@ Laut `07_Semesterprojekt.pdf` (Seite 7) sind für die Präsentation ca. 15 Minut
 ### 2026-12-30 – Demo-Benutzerwahl
 
 Ein kontrolliertes Auswahlfeld verbindet den angezeigten Eintrag mit dem React-State. Beim Wechsel werden die bisherigen Formulareingaben zurückgesetzt. Offene Lernfrage: Warum reicht eine im Browser gewählte Mitarbeiter-ID für die Demo, aber nicht für die Prüfung von Zugriffsrechten?
+
+### 2027-01-01 – Meine Reservationen
+
+Die HomePage erzeugt mit map je eine Zeile und sucht mit find das Fahrzeug zur vehicleId. Das Ergebnis kann undefined sein, solange die Fahrzeuge noch laden.
+
+### 2027-01-01 – Confirm
+
+Eine Zeile meldet die Aktion über einen Callback. Die HomePage ergänzt die ID der jeweiligen Buchung und löst nach Erfolg das Neuladen aus.
+2027-01-01 – Separate Button-Props: onConfirm benötigt keinen Aktionsparameter. Die Pfeilfunktion merkt sich die ID der jeweiligen Reservation und übergibt sie erst beim Klick.
+
+### 2027-01-01 – Reservationsaktionen
+
+Je Button eine eigene parameterlose Funktion als Prop. Vier benannte Funktionen der HomePage teilen die HTTP- und Fehlerbehandlung.
+
+### 2027-01-01 – Ansichtswechsel
+
+Die beiden Buttons ändern activeView. Der ternäre Ausdruck im JSX wählt den sichtbaren Bereich. Formulardaten bleiben im übergeordneten State erhalten.
+
+### 2027-01-01 – Fahrzeug deaktivieren
+
+Für die Auswahl wird die Fahrzeugliste gefiltert. Die vollständige Liste liefert weiterhin die Fahrzeugnamen zur Buchungshistorie. Der separate Button löst keine Zeilenauswahl aus.

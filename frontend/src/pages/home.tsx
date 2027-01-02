@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { toast } from "sonner"
 
 interface Vehicle {
   id: string;
@@ -11,7 +12,17 @@ interface Vehicle {
   payloadCapacity: number;
   cargoVolume: number;
   fuelType: "PETROL" | "DIESEL" | "ELECTRIC" | "HYBRID";
-  status: "AVAILABLE" | "RENTED";
+  status: "AVAILABLE" | "RENTED" | "INACTIVE";
+}
+
+interface Reservation {
+  id: string;
+  reservationNumber: string;
+  startDateTime: string;
+  endDateTime: string;
+  status: "PROVISIONAL" | "CONFIRMED" | "ACTIVE" | "COMPLETED" | "CANCELLED";
+  vehicleId: string;
+  employeeId: string;
 }
 
 const VehicleItem = ({ vehicle, onSelect, isSelected }: {
@@ -20,7 +31,7 @@ const VehicleItem = ({ vehicle, onSelect, isSelected }: {
   onSelect: () => void;
 }) => (
   <div
-    className={`cursor-pointer border-b border-[#d9e4d9] px-4 py-4
+    className={`min-w-0 flex-1 cursor-pointer px-4 py-4
       outline-[#1b5947] transition-colors
       ${isSelected ? "bg-[#dcefd5]" : "hover:bg-[#edf5e8]"}`}
     onClick={onSelect}
@@ -34,23 +45,85 @@ const VehicleItem = ({ vehicle, onSelect, isSelected }: {
     }}
   >
     <div className="flex items-start justify-between gap-3">
-<div className="grid flex-1 grid-cols-2 items-center gap-2 text-sm text-[#526c61] lg:grid-cols-[2fr_1fr_1fr_1.5fr_1fr]">
+<div className="grid flex-1 grid-cols-2 items-center gap-2 text-sm text-[#526c61] lg:grid-cols-5">
   <h3 className="col-span-2 text-base font-bold text-[#103f40] lg:col-span-1">
     {vehicle.make} {vehicle.model}
   </h3>
-  <span>{vehicle.licensePlate}</span>
-  <span>{vehicle.seats} seats</span>
-  <span>{vehicle.transmission}</span>
-  <span>{vehicle.fuelType}</span>
+  <span className="lg:text-right">{vehicle.licensePlate}</span>
+  <span className="lg:text-right">{vehicle.seats} seats</span>
+  <span className="lg:text-right">{vehicle.transmission}</span>
+  <span className="lg:text-right">{vehicle.fuelType}</span>
 </div>
+      </div>
+  </div>
+)
 
-      <span className={`rounded-full px-3 py-1 text-base font-semibold ${
-        vehicle.status === "AVAILABLE"
-          ? "bg-[#e4f1e3] text-[#16553e]"
-          : "bg-[#edf0ea] text-[#46594f]"
-      }`}>
-        {vehicle.status}
-      </span>
+const reservationDateFormat = new Intl.DateTimeFormat("de-CH", {
+  day: "2-digit", month: "2-digit", year: "numeric",
+  hour: "2-digit", minute: "2-digit",
+});
+
+const reservationStatusColors: Record<Reservation["status"], string> = {
+  PROVISIONAL: "bg-amber-100 text-amber-900",
+  CONFIRMED: "bg-emerald-100 text-emerald-900",
+  ACTIVE: "bg-blue-100 text-blue-900",
+  COMPLETED: "bg-slate-100 text-slate-700",
+  CANCELLED: "bg-rose-100 text-rose-900",
+};
+
+const actionButtonClass = "cursor-pointer font-semibold text-[#1b5947] hover:underline disabled:cursor-wait disabled:opacity-50";
+
+const ReservationItem = ({ reservation, vehicle, busy, onConfirm, onCancel, onPickUp, onReturn }: {
+  reservation: Reservation;
+  vehicle: Vehicle | undefined;
+  busy: boolean;
+  onConfirm: () => void;
+  onCancel: () => void;
+  onPickUp: () => void;
+  onReturn: () => void;
+}) => (
+  <div className="border-b border-[#d9e4d9] px-4 py-4">
+    <div className="flex items-start justify-between gap-3">
+      <div className="grid min-w-0 flex-1 grid-cols-2 items-center gap-x-4 gap-y-2 text-sm text-[#526c61] lg:grid-cols-[1.4fr_1.2fr_1.2fr_1fr_10rem]">
+        <h3 className="col-span-2 text-base font-bold text-[#103f40] lg:col-span-1">
+          {vehicle ? `${vehicle.make} ${vehicle.model}` : "Vehicle not found"}
+        </h3>
+        <div>
+          <span className="block text-xs font-semibold">From</span>
+          <time dateTime={reservation.startDateTime}>{reservationDateFormat.format(new Date(reservation.startDateTime))}</time>
+        </div>
+        <div>
+          <span className="block text-xs font-semibold">Until</span>
+          <time dateTime={reservation.endDateTime}>{reservationDateFormat.format(new Date(reservation.endDateTime))}</time>
+        </div>
+        <span
+          className={`col-span-2 justify-self-start rounded-full px-3 py-1 text-xs font-semibold lg:col-span-1 ${reservationStatusColors[reservation.status]}`}
+        >
+          {reservation.status}
+        </span>
+        <div className="col-span-2 flex justify-end gap-4 lg:col-span-1">
+          {reservation.status === "PROVISIONAL" && (
+            <button type="button" disabled={busy} onClick={onConfirm} className={actionButtonClass}>
+              Confirm
+            </button>
+          )}
+          {reservation.status === "CONFIRMED" && (
+            <button type="button" disabled={busy} onClick={onPickUp} className={actionButtonClass}>
+              Pick Up
+            </button>
+          )}
+          {(reservation.status === "PROVISIONAL" || reservation.status === "CONFIRMED") && (
+            <button type="button" disabled={busy} onClick={onCancel} className={actionButtonClass}>
+              Cancel
+            </button>
+          )}
+          {reservation.status === "ACTIVE" && (
+            <button type="button" disabled={busy} onClick={onReturn} className={actionButtonClass}>
+              Return
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   </div>
 )
@@ -128,22 +201,128 @@ const ReservationForm = ({ startDateTime, endDateTime, setStartDateTime, setEndD
   )
 };
 
-function reserveVehicle(startDateTime: string, endDateTime: string) {
+async function reserveVehicle(startDateTime: string, endDateTime: string, employeeId: string, vehicleId: string) {
   if (!startDateTime || !endDateTime || new Date(startDateTime) >= new Date(endDateTime)) {
-    alert("Invalid reservation period!");
+    toast.error("Invalid reservation period!");
     return;
   } else {
-    alert("Vehicle reserved successfully!");
+    const response = await fetch(`/reservations?employeeId=${employeeId}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        vehicleId: vehicleId,
+        startDateTime: startDateTime,
+        endDateTime: endDateTime
+      })
+    });
+
+    if (!response.ok) {
+      toast.error("Failed to reserve vehicle!");
+      return;
+    }
+    toast.success("Vehicle reserved successfully!");
+    return true;
   }
 }
 
 export default function HomePage() {
   const [employeeId, setEmployeeId] = useState("demo-employee-1");
+  const [activeView, setActiveView] = useState<"new" | "my">("new");
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [reservations, setReservations] = useState<Reservation[]>([]);
+  const [reservationLoading, setReservationLoading] = useState(true);
+  const [reservationFailed, setReservationFailed] = useState(false);
+  const [reservationVersion, setReservationVersion] = useState(0);
+  const [actionPending, setActionPending] = useState(false);
+
+  const [attempted, setAttempted] = useState(false);
+  const [selectedVehicleId, setSelectedVehicleId] = useState("");
+  const visibleVehicles = vehicles.filter(vehicle => vehicle.status !== "INACTIVE");
+  const selectedVehicle = visibleVehicles.find(vehicle => vehicle.id === selectedVehicleId);
+  const isAdmin = employeeId === "demo-admin";
+  const [deactivating, setDeactivating] = useState(false);
+
+  const [vehicleVersion, setVehicleVersion] = useState(0);
+
+  function reloadReservations() {
+    setReservationFailed(false);
+    setReservationLoading(true);
+    setReservationVersion(version => version + 1);
+  }
+
+  function confirmReservation(id: string) {
+    return updateReservation(id, "confirm", "Reservation confirmed.", "Could not confirm reservation.");
+  }
+
+  function cancelReservation(id: string) {
+    return updateReservation(id, "cancel", "Reservation cancelled.", "Could not cancel reservation.");
+  }
+
+  function pickUpVehicle(id: string) {
+    return updateReservation(id, "pickup", "Vehicle picked up.", "Could not pick up vehicle.");
+  }
+
+  function returnVehicle(id: string) {
+    return updateReservation(id, "return", "Vehicle returned.", "Could not return vehicle.");
+  }
+
+  async function updateReservation(
+    id: string,
+    action: "confirm" | "cancel" | "pickup" | "return",
+    successMessage: string,
+    errorMessage: string,
+  ) {
+    if (actionPending) return;
+    setActionPending(true);
+    try {
+      const response = await fetch(`/reservations/${encodeURIComponent(id)}/${action}`, {
+        method: "PATCH",
+      });
+      if (!response.ok) {
+        toast.error(errorMessage);
+        return;
+      }
+
+      toast.success(successMessage);
+      reloadReservations();
+      if (action === "pickup" || action === "return") {
+        setVehicleVersion(version => version + 1);
+      }
+    } catch {
+      toast.error("Could not reach the server. Please try again.");
+    } finally {
+      setActionPending(false);
+    }
+  }
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadReservations() {
+      try {
+        const response = await fetch(`/reservations?employeeId=${encodeURIComponent(employeeId)}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data: Reservation[] = await response.json();
+        if (!Array.isArray(data)) throw new Error("Expected a reservation list");
+        if (!ignore) setReservations(data);
+      } catch {
+        if (!ignore) setReservationFailed(true);
+      } finally {
+        if (!ignore) setReservationLoading(false);
+      }
+    }
+
+    loadReservations();
+    return () => { ignore = true; };
+  }, [employeeId, reservationVersion]);
+
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
+    let ignore = false;
     async function loadVehicles() {
       try {
         const response = await fetch("/vehicles");
@@ -151,20 +330,49 @@ export default function HomePage() {
 
         const data: Vehicle[] = await response.json();
         if (!Array.isArray(data)) throw new Error("Expected a vehicle list");
-        setVehicles(data);
+        if (!ignore) {
+          setVehicles(data);
+          setLoadFailed(false);
+        }
       } catch {
-        setLoadFailed(true);
+        if (!ignore) setLoadFailed(true);
       } finally {
-        setLoading(false);
+        if (!ignore) setLoading(false);
       }
     }
 
     loadVehicles();
-  }, []);
+    return () => { ignore = true; };
+  }, [vehicleVersion]);
 
-  const [attempted, setAttempted] = useState(false);
-  const [selectedVehicleId, setSelectedVehicleId] = useState("");
-  const selectedVehicle = vehicles.find(vehicle => vehicle.id === selectedVehicleId);
+  async function deactivateVehicle(vehicle: Vehicle) {
+    if (!isAdmin || deactivating || vehicle.status !== "AVAILABLE") return;
+    if (!window.confirm(`Deactivate ${vehicle.make} ${vehicle.model} (${vehicle.licensePlate})? It will disappear from New Reservation.`)) return;
+
+    setDeactivating(true);
+    try {
+      const response = await fetch(`/vehicles/${encodeURIComponent(vehicle.id)}/deactivate?employeeId=${encodeURIComponent(employeeId)}`, {
+        method: "PATCH",
+      });
+      if (!response.ok) {
+        toast.error(response.status === 409
+          ? "Vehicle is not available or still has open reservations."
+          : "Could not deactivate vehicle.");
+        return;
+      }
+
+      setVehicles(current => current.map(car =>
+        car.id === vehicle.id ? { ...car, status: "INACTIVE" } : car
+      ));
+      setSelectedVehicleId(current => current === vehicle.id ? "" : current);
+      setVehicleVersion(version => version + 1);
+      toast.success("Vehicle deactivated.");
+    } catch {
+      toast.error("Could not reach the server. Please try again.");
+    } finally {
+      setDeactivating(false);
+    }
+  }
   const [startDateTime, setStartDateTime] = useState("");
   const [endDateTime, setEndDateTime] = useState("");
 
@@ -183,6 +391,9 @@ export default function HomePage() {
           value={employeeId}
           onChange={(event) => {
             setEmployeeId(event.target.value);
+            setReservations([]);
+            setReservationLoading(true);
+            setReservationFailed(false);
             setSelectedVehicleId("");
             setStartDateTime("");
             setEndDateTime("");
@@ -196,39 +407,101 @@ export default function HomePage() {
       </label>
     </nav>
     <div className="my-5 min-h-0 flex flex-col gap-5 bg-[#f5f5ef]">
-      <div className="col-span-2 bg-[#f5f5ef]">
-        <p>Container 3</p>
+      <div role="group" className="grid shrink-0 grid-cols-2 gap-1 rounded-2xl bg-[#e1e9de] p-1">
+        <button
+          type="button"
+          aria-pressed={activeView === "new"}
+          onClick={() => setActiveView("new")}
+          className="cursor-pointer rounded-xl px-2 py-3 text-sm font-semibold text-[#103f40] hover:bg-white/50 aria-pressed:bg-[#185542] aria-pressed:text-white aria-pressed:hover:bg-[#185542]"
+        >
+          New Reservation
+        </button>
+        <button
+          type="button"
+          aria-pressed={activeView === "my"}
+          onClick={() => setActiveView("my")}
+          className="cursor-pointer rounded-xl px-2 py-3 text-sm font-semibold text-[#103f40] hover:bg-white/50 aria-pressed:bg-[#185542] aria-pressed:text-white aria-pressed:hover:bg-[#185542]"
+        >
+          My Reservations
+        </button>
       </div>
 
+      {activeView === "my" ? (
+        <div className="flex min-h-56 flex-col rounded-xl border border-[#d9e4d9] bg-white p-5 shadow-sm">
+          <h3 className="mb-4 text-xl font-bold text-[#103f40]">
+            My Reservations
+          </h3>
+          <div className="grid min-h-0 grid-cols-1 auto-rows-max content-start overflow-y-auto [scrollbar-width:none]">
 
-      <div className="rounded-xl border border-[#d9e4d9] bg-white p-5 shadow-sm">
-        <ReservationForm attempted={attempted} startDateTime={startDateTime} endDateTime={endDateTime} setStartDateTime={setStartDateTime} setEndDateTime={setEndDateTime} />
-        {selectedVehicle && (
-          <VehicleDetails vehicle={selectedVehicle} onSelect={() => {
-            setAttempted(true);
-            if (startDateTime && endDateTime && new Date(startDateTime) < new Date(endDateTime)) {
-              reserveVehicle(startDateTime, endDateTime);
-            }
-          }} />
-        )}
-      </div>
-
-
-      <div className="flex min-h-56 flex-col rounded-xl border border-[#d9e4d9] bg-white p-5 shadow-sm">
-
-        <h3 className="mb-4 text-xl font-bold text-[#103f40]">
-        Available Vehicles
-      </h3>
-        <div className="grid min-h-0 grid-cols-1 auto-rows-max content-start overflow-y-auto [scrollbar-width:none]">
-
-          {loading && <p role="status">Loading vehicles...</p>}
-          {loadFailed && <p role="alert">Could not load vehicles. Please reload the page.</p>}
-          {!loading && !loadFailed && vehicles.length === 0 && (
-            <p role="status">No vehicles found.</p>
-          )}
-          {vehicles.map((vehicle) => <VehicleItem key={vehicle.id} vehicle={vehicle} isSelected={vehicle.id === selectedVehicleId} onSelect={() => setSelectedVehicleId(vehicle.id)} />)}
+            {reservationLoading && <p role="status">Loading reservations...</p>}
+            {reservationFailed && <p role="alert">Could not load reservations.</p>}
+            {!reservationLoading && !reservationFailed && reservations.length === 0 && (
+              <p role="status">No reservations yet.</p>
+            )}
+            {reservations.map(reservation => (
+              <ReservationItem
+                key={reservation.id}
+                reservation={reservation}
+                vehicle={vehicles.find(v => v.id === reservation.vehicleId)}
+                busy={actionPending || reservationLoading}
+                onConfirm={() => confirmReservation(reservation.id)}
+                onCancel={() => cancelReservation(reservation.id)}
+                onPickUp={() => pickUpVehicle(reservation.id)}
+                onReturn={() => returnVehicle(reservation.id)}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="rounded-xl border border-[#d9e4d9] bg-white p-5 shadow-sm">
+            <ReservationForm attempted={attempted} startDateTime={startDateTime} endDateTime={endDateTime} setStartDateTime={setStartDateTime} setEndDateTime={setEndDateTime} />
+            {selectedVehicle && (
+              <VehicleDetails vehicle={selectedVehicle} onSelect={async () => {
+                setAttempted(true);
+                if (startDateTime && endDateTime && new Date(startDateTime) < new Date(endDateTime)) {
+                  const saved = await reserveVehicle(startDateTime, endDateTime, employeeId, selectedVehicleId);
+                  if (saved) reloadReservations();
+                }
+              }} />
+            )}
+          </div>
+
+          <div className="flex min-h-56 flex-col rounded-xl border border-[#d9e4d9] bg-white p-5 shadow-sm">
+
+            <h3 className="mb-4 text-xl font-bold text-[#103f40]">
+              Vehicles
+            </h3>
+            <div className="grid min-h-0 grid-cols-1 auto-rows-max content-start overflow-y-auto [scrollbar-width:none]">
+
+              {loading && <p role="status">Loading vehicles...</p>}
+              {loadFailed && <p role="alert">Could not load vehicles. Please reload the page.</p>}
+              {!loading && !loadFailed && visibleVehicles.length === 0 && (
+                <p role="status">No vehicles found.</p>
+              )}
+              {visibleVehicles.map(vehicle => (
+                <div key={vehicle.id} className={`flex items-center border-b border-[#d9e4d9] ${isAdmin ? "pl-1" : ""}`}>
+                  <VehicleItem
+                    vehicle={vehicle}
+                    isSelected={vehicle.id === selectedVehicleId}
+                    onSelect={() => setSelectedVehicleId(vehicle.id)}
+                  />
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      className="ml-3 mr-2 shrink-0 cursor-pointer rounded-lg bg-red-700 px-3 py-2 text-sm font-semibold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      disabled={deactivating || vehicle.status === "RENTED"}
+                      onClick={() => deactivateVehicle(vehicle)}
+                    >
+                      Deactivate
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
     </div>
   )

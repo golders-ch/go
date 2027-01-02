@@ -206,3 +206,7 @@ Für die lokale Entwicklung leitet Vite den exakten Pfad /vehicles an http://loc
 ### 2026-12-30 – Demo-Benutzerwahl
 
 Für die Schulpräsentation simuliert ein Dropdown den Wechsel zwischen zwei Mitarbeitenden und einem Admin. Die lokalen IDs sind fest vorgegeben und werden beim Start nur ergänzt. Die Auswahl ist frei änderbar und bietet keine Zugriffskontrolle. Eine spätere Anmeldung muss die Identität serverseitig prüfen.
+
+### 2027-01-01 – Fahrzeug deaktivieren
+
+Im UI nur Deaktivierung. Historische Buchungen behalten den Fahrzeugbezug. Provisorische, bestätigte und aktive Buchungen verhindern die Deaktivierung. Die vorhandenen PUT- und DELETE-Endpunkte bleiben unverändert.
